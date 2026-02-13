@@ -1,0 +1,394 @@
+\section{实验三 \quad 连续时间系统模拟}
+
+\subsection{实验目的}
+\begin{enumerate}
+    \item 了解基本运算器：比例放大器、加法器和积分器的电路结构和运算功能。
+    \item 掌握用基本运算单元模拟连续时间一阶系统原理与测试方法。
+\end{enumerate}
+\subsection{实验器材}
+\begin{enumerate}
+    \item 双踪示波器 \quad 1台
+    \item 数字万用表 \quad 1台
+    \item 电压表及直流信号源模块S1 \quad 1块
+    \item 信号源及频率计模块S2 \quad 1块
+    \item 基本运算单元与连续系统模块S9 \quad 1块
+\end{enumerate}
+
+\subsection{实验原理}
+
+\noindent 1. 线性系统的模拟
+
+实验中，我们使用运算放大器组成基本的运算单元（放大器、加法器，积分器等）来模拟实际系传输特性。
+
+\noindent 2. 三种基本运算放大电路
+
+（1）比例放大器：如图\ref{fig:opamp_prop}为比例放大器，满足$u_{0} = -\frac{R_2}{R_1} u_{1}$。
+
+（2）加法器：如图\ref{fig:opamp_add}为加法器，满足$u_{0} = -\left(\frac{R_2}{R_1} u_{1} + \frac{R_2}{R_1} u_{2}\right)$。
+
+（3）积分器：如图\ref{fig:opamp_int}为积分器，满足$u_{0} = -\frac{1}{R C} \int u_{1} dt$。
+
+
+\begin{figure}[H]
+    \centering
+    \subfigure[比例放大器]{\includegraphics[width=0.31\textwidth]{pic_3/PixPin_2025-11-24_15-41-25.png}\label{fig:opamp_prop}}
+    \hfill
+    \subfigure[加法器]{\includegraphics[width=0.31\textwidth]{pic_3/PixPin_2025-11-24_15-48-24.png}\label{fig:opamp_add}}
+    \hfill
+    \subfigure[积分器]{\includegraphics[width=0.27\textwidth]{pic_3/PixPin_2025-11-24_15-48-40.png}\label{fig:opamp_int}}
+    \caption{三种基本运算放大电路}
+    \label{fig:opamp_circuits}
+\end{figure}
+
+\noindent 3. 一阶系统的模拟
+一阶系统的标准微分方程为：
+\begin{equation}
+    \frac{d y(t)}{d t} + \frac{1}{RC} y(t) = \frac{1}{RC} x(t)
+\end{equation}
+
+
+根据积分器的工作原理，可以设计出如图\ref{fig:first_order_system}所示的一阶系统模拟电路。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{pic_3/PixPin_2025-11-24_16-13-01.png}
+    \caption{一阶系统模拟电路}
+    \label{fig:first_order_system}
+\end{figure}
+
+\subsection{实验步骤}
+\noindent 1. 任务一：加法器的观测
+
+（1） 模块关电，连接如上比例放大器的电路。
+
+（2） 将模块S1的直流输出1和直流输出2分别接至加法器的u1和u2。模块开电，适当调节模块S1中的W1、W2，并记录P1和P2的电压值。
+
+（3） 测量输出u0端电压。验证在反相加法器中，输出电压是否为两路输入电压之和取反相。
+
+\noindent 2. 任务二：比例放大器的观测
+
+（1） 模块关电，连接实验电路。R1，R2可选择2组不同的电阻值以改变放大比例。
+
+（2） 模块开电，信号发生器或模块产生幅度为1V、频率为1KHz的正弦波送入输入端，示波器同时观察并比较输入输出波形，记录结果。
+
+
+
+
+\noindent 3. 任务三：积分器的观测
+
+（1） 模块关电，连接如图\ref{fig:opamp_int}所示实验电路。
+
+（2） 模块开电，信号发生器产生f=1KHz的方波送入输入端，示波器同时观察输入、输出波形并完成实验数据记录。
+
+\noindent 4. 任务四：一阶系统RC系统的模拟与观测
+
+（1） 模块关电，连接其一阶模拟电路。选择元件参数（$0.022\mu\text{F}$电容可由两个$0.01\mu\text{F}$电容并联代替）。
+
+（2） 模块开电，将信号发生器产生的幅度2V、频率1KHz的方波送入一阶模拟电路输入端，用示波器观测输出电压波形，验证其模拟情况。
+
+
+\subsection{实验结果及结论}
+
+\noindent 1. 任务一：加法器的观测
+
+实验数据如表\ref{tab:adder_results}所示。
+
+\begin{table}[H]
+\centering
+\caption{加法器输入与输出电压值}
+\label{tab:adder_results}
+\begin{tabular}{|c|c|c|} 
+\hline
+输入1（V） & 输入2（V） & 输出（V）  \\ 
+\hline
+-5.36  & -3.17  & 8.55   \\ 
+\hline
+4.91   & 3.06   & -7.98  \\
+\hline
+\end{tabular}
+\end{table}
+
+误差计算：
+
+（1） 第一组数据：
+理论值 $u_{0\_t} = -(-5.36 - 3.17) = 8.53 \text{V}$。
+相对误差 $\delta_1 = \frac{|8.55 - 8.53|}{|8.53|} \times 100\% \approx 0.23\%$。
+
+（2） 第二组数据：
+理论值 $u_{0\_t} = -(4.91 + 3.06) = -7.97 \text{V}$。
+相对误差 $\delta_2 = \frac{|-7.98 - (-7.97)|}{|-7.97|} \times 100\% \approx 0.13\%$。
+
+可见，实验结果与理论值非常接近，误差较小，验证了加法器的工作原理。
+
+\noindent 2. 任务二：比例放大器的观测
+
+实验数据如表\ref{tab:amplifier_results}所示。
+
+% \usepackage{tabularray}
+\begin{table}[H]
+\centering
+\caption{积分器实验数据}
+\label{tab:amplifier_results}
+\begin{tblr}{
+  cells = {c},
+  cell{1}{1} = {c=2}{},
+  cell{1}{3} = {c=2}{},
+  cell{1}{5} = {c=2}{},
+  cell{2}{1} = {c=2}{},
+  cell{3}{1} = {r=2}{},
+  cell{3}{3} = {r=2}{},
+  cell{3}{4} = {r=2}{},
+  cell{3}{5} = {r=2}{},
+  cell{3}{6} = {r=2}{},
+  cell{5}{1} = {r=2}{},
+  cell{5}{3} = {r=2}{},
+  cell{5}{4} = {r=2}{},
+  cell{5}{5} = {r=2}{},
+  cell{5}{6} = {r=2}{},
+  vlines,
+  hline{1-3,5,7} = {-}{},
+  hline{4,6} = {2}{},
+}
+              &                     & 输入    &         & 输出    &         \\
+电阻（$\Omega$） &                     & 电压（V） & 波形      & 电压（V） & 波形      \\
+1             & R1 = 1K$\Omega$    & 1.944 & 见图\ref{fig:amplifier_waveforms}(a) & 10.16 & 见图\ref{fig:amplifier_waveforms}(a) \\
+              & R2 = 5.1K$\Omega$ &       &         &       &         \\
+2             & R1 = 10K$\Omega$   & 2.100 & 见图\ref{fig:amplifier_waveforms}(b) & 0.424 & 见图\ref{fig:amplifier_waveforms}(b) \\
+              & R2 = 2K$\Omega$   &       &         &       &         
+\end{tblr}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \subfigure[输入输出波形1]{\includegraphics[width=0.45\textwidth]{pic_3/e39ee23240d56b98e6507900f54e52d6.jpg}}
+    \hfill
+    \subfigure[输入输出波形2]{\includegraphics[width=0.28\textwidth]{pic_3/587f0456118e0b216e5ae5ae1426e6ca.jpg}}
+    \caption{比例放大器输入输出波形}
+    \label{fig:amplifier_waveforms}
+\end{figure}
+
+放大倍数及误差计算：
+
+理论放大倍数公式为 $A_u = -\frac{R_2}{R_1}$（此处只计算幅值比）。
+
+（1） 第一组数据 ($R_1 = 1\text{k}\Omega, R_2 = 5.1\text{k}\Omega$)：
+理论放大倍数 $|A_{theory}| = \frac{5.1}{1} = 5.1$。
+实测放大倍数 $|A_{measured}| = \frac{10.16}{1.944} \approx 5.23$。
+相对误差 $\delta_1 = \frac{|5.23 - 5.1|}{5.1} \times 100\% \approx 2.55\%$。
+
+（2） 第二组数据 ($R_1 = 10\text{k}\Omega, R_2 = 2\text{k}\Omega$)：
+理论放大倍数 $|A_{theory}| = \frac{2}{10} = 0.2$。
+实测放大倍数 $|A_{measured}| = \frac{0.424}{2.100} \approx 0.202$。
+相对误差 $\delta_2 = \frac{|0.202 - 0.2|}{0.2} \times 100\% \approx 1.00\%$。
+
+\noindent 3. 任务三：积分器的观测
+
+得到输出波形如图\ref{fig:integrator_waveform}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pic_3/1677e5c4d2defcd529e40533ef31de2e.jpg}
+    \caption{积分器输出波形}
+    \label{fig:integrator_waveform}
+\end{figure}
+
+\noindent 4. 任务四：一阶系统RC系统的模拟与观测
+
+一阶电路阶跃响应波形如图\ref{fig:first_order_response}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pic_3/a694ff65b67b3bbaba4acee4af3bf8ef.jpg}
+    \caption{一阶系统阶跃响应波形}
+    \label{fig:first_order_response}
+\end{figure}
+
+输入输出电压的峰峰电压值分别为$V_{in(pp)} = 2.84V$，$V_{out(pp)} = 384mV$。周期$T = 1ms$。
+
+\subsection{实验程序及运行结果}
+
+
+\begin{figure}[H]
+    \centering
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_3/PixPin_2025-11-26_21-42-20.png}}
+    \hfill
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_3/PixPin_2025-11-26_21-42-44.png}}
+    \caption{任务要求}
+\end{figure}
+
+\noindent 1. 问题一
+
+绘制响应如图\ref{fig:q1_waveform}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_3/Figure_1.png}
+    \caption{问题一响应波形}
+    \label{fig:q31_waveform}
+\end{figure}
+
+
+\noindent 2. 问题二
+
+根据电路，确定微分方程为：$\frac{dy(t)}{dt} + 12y(t) = 4e(t)$
+
+绘制响应如图\ref{fig:q2_waveform}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_3/Figure_2.png}
+    \caption{问题二响应波形}
+    \label{fig:q32_waveform}
+\end{figure}
+
+\noindent 3. 问题三
+
+根据电路，确定微分方程为：$\frac{d^2Y(t)}{dt^2} + \frac{dY(t)}{dt} + 100Y(t) = \frac{dX(t)}{dt}$
+
+绘制响应如图\ref{fig:q3_waveform}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{pic_3/Figure_3.png}
+    \caption{问题三响应波形}
+    \label{fig:q33_waveform}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=MATLAB代码,label=lst:q1_code]
+clear all;
+close all;
+clc;
+
+%% 习题1
+
+sys = tf([3,2], [1,5,6]);
+t = 0:0.01:10;
+f = exp(-2*t).*heaviside(t);
+
+y1 = impulse(sys, t);
+
+y2 = step(sys, t);
+
+y3 = lsim(sys, f, t);
+
+y3_ = conv(f,y1);
+
+
+
+figure;
+subplot(2,2,1)
+plot(t,y1);
+title("冲激响应")
+grid on;
+
+subplot(2,2,2);
+plot(t,y2);
+title("阶跃响应")
+grid on;
+
+subplot(2,2,3);
+plot(t,y3);
+title("零状态响应")
+grid on;
+
+subplot(2,2,4)
+plot(0:0.01:20,y3_);
+title("卷积求零状态响应")
+grid on;
+
+%% 习题2
+
+% y'' + 12y = 4x
+sys = tf(4,[1,12]);
+t = 0:0.01:10;
+f = 12*heaviside(t);
+
+y1 = impulse(sys, t);
+
+y2 = step(sys, t);
+
+y3 = lsim(sys, f, t);
+
+y3_ = conv(f,y1);
+
+
+
+figure;
+subplot(2,2,1)
+plot(t,y1);
+title("冲激响应")
+grid on;
+
+subplot(2,2,2);
+plot(t,y2);
+title("阶跃响应")
+grid on;
+
+subplot(2,2,3);
+plot(t,y3);
+title("零状态响应")
+grid on;
+
+subplot(2,2,4)
+plot(0:0.01:20,y3_);
+title("卷积求零状态响应")
+grid on;
+%% 习题3
+
+sys = tf(1,[1,1,100]);
+t = 0:0.01:10;
+
+y1 = impulse(sys, t);
+
+y2 = step(sys, t);
+
+
+figure;
+subplot(2,1,1)
+plot(t,y1);
+title("冲激响应")
+grid on;
+
+subplot(2,1,2);
+plot(t,y2);
+title("阶跃响应")
+grid on;
+\end{lstlisting}
+
+\subsection{第四节预习内容}
+\noindent 1. 滤波器的种类及特性综述
+
+滤波器主要按频率选择特性和实现方式分类，核心特性如下：
+
+（1）按频率选择特性分类：
+\begin{itemize}
+    \item 低通滤波器（LPF）：允许低频信号（$0 \sim$ 截止频率 $f_c$）通过，抑制高频信号（$f > f_c$）；常用于信号的低频成分提取。
+    \item 高通滤波器（HPF）：允许高频信号（$f > f_c$）通过，抑制低频信号（$0 \sim$ 截止频率 $f_c$）；常用于去除信号中的低频干扰。
+    \item 带通滤波器（BPF）：允许某一频段（$f_L \sim f_H$）的信号通过，抑制频段外信号；适用于特定频段信号的选通（如通信中的载波信号）。
+    \item 带阻滤波器（BEF）：抑制某一频段（$f_L \sim f_H$）的信号，允许频段外信号通过；常用于消除特定频率的干扰（如工频噪声）。
+\end{itemize}
+
+（2）按实现方式分类：
+\begin{itemize}
+    \item 无源滤波器：由电阻、电容、电感等无源元件组成；特性为无需供电、结构简单，但带负载能力弱、高频特性较差。
+    \item \textbf{有源滤波器：}由无源元件 + 运算放大器等有源器件组成；特性为带负载能力强、可实现信号增益，高频特性更优，但需电源供电。
+\end{itemize}
+
+\noindent 2. 测量滤波器幅频响应的方法
+
+幅频响应是指滤波器输出与输入信号的幅值比随频率的变化特性，常用测量方法：
+
+\begin{enumerate}
+    \item 点频法
+    
+    步骤：用信号发生器输出不同频率（覆盖通带、阻带）的等幅正弦信号，输入滤波器；用电压表 / 示波器测量输出幅值，计算 “输出 / 输入幅值比”，最终绘制成幅频曲线。
+    
+    特点：设备简单，但测量效率低，易遗漏特性细节。
+    
+    \item 扫频法
+    
+    步骤：用扫频信号发生器输出频率连续变化的等幅信号，输入滤波器；借助扫频仪 / 带同步功能的示波器，实时显示输出幅值随频率的连续变化曲线。
+    
+    特点：效率高，可直观观察幅频响应的连续特性。
+\end{enumerate}

@@ -1,0 +1,643 @@
+\section{实验七 \quad 离散信号性质及应用}
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 了解和熟悉波形分解与合成原理。
+    \item 了解和掌握用傅里叶级数进行谐波分析的方法。
+\end{enumerate}
+
+\subsection{实验器材}
+\begin{enumerate}
+    \item 双踪示波器 \quad 1台
+    \item 数字万用表 \quad 1台
+    \item 信号源及频率计模块（S2模块） \quad 1块
+    \item 数字信号处理模块（S4模块） \quad 1块
+\end{enumerate}
+
+\subsection{实验原理}
+
+\noindent 1. 波形分解与合成原理
+
+波形分解与合成是信号处理中的重要技术，通过将复杂信号分解为简单的基波和谐波成分，可以更好地理解和分析信号的特性。傅里叶级数提供了一种有效的方法，将周期信号表示为一组正弦和余弦函数的线性组合。
+
+\noindent 2. 方波的分解
+
+对于周期为 $T$、脉冲宽度为 $\tau$、幅度为 $E$ 的周期方波信号，其占空比定义为 $D = \tau/T$。
+该信号的傅里叶级数系数（指数形式）为：
+\begin{equation}
+    c_n = \frac{E \tau}{T} \text{Sa}\left(\frac{n \omega_0 \tau}{2}\right) = E D \text{Sa}(n \pi D)
+\end{equation}
+其中 $\text{Sa}(x) = \sin(x)/x$。
+
+\begin{enumerate}
+    \item 占空比为 50\% 的方波信号 ($D=0.5$)
+    
+    当 $D=0.5$ 时，系数为：
+    \[
+    c_n = 0.5 E \text{Sa}\left(\frac{n \pi}{2}\right) = 0.5 E \frac{\sin(n \pi / 2)}{n \pi / 2}
+    \]
+    \begin{enumerate}
+        \item 当 $n$ 为偶数 ($n=2k, k \neq 0$) 时，$\sin(n \pi / 2) = \sin(k \pi) = 0$，即偶次谐波分量为 0。
+        \item 当 $n$ 为奇数 ($n=2k+1$) 时，$\sin(n \pi / 2) = (-1)^k \neq 0$，奇次谐波分量存在。
+    \end{enumerate}
+    因此，占空比为 50\% 的方波信号（即对称方波）只包含直流分量和奇次谐波分量，不包含偶次谐波分量。
+
+    \item 占空比为 40\% 的方波信号 ($D=0.4$)
+    
+    当 $D=0.4$ 时，系数为：
+    \[
+    c_n = 0.4 E \text{Sa}(0.4 n \pi) = 0.4 E \frac{\sin(0.4 n \pi)}{0.4 n \pi}
+    \]
+    \begin{enumerate}
+        \item 当 $0.4 n$ 为整数，即 $n = \frac{k}{0.4} = \frac{5k}{2}$ 时，$c_n = 0$。由于 $n$ 必须为整数，故当 $k$ 为偶数 ($k=2m$) 时，$n=5m$。
+        \item 这意味着 $n$ 为 5 的倍数 ($5, 10, 15, \dots$) 时，谐波分量为 0（缺项）。
+        \item 其他情况下（包括偶数 $n$ 如 $n=2$），谐波分量通常不为 0。
+    \end{enumerate}
+    因此，占空比为 40\% 的方波信号既包含奇次谐波也包含偶次谐波，但在 $n$ 为 5 的倍数处出现谐波缺失现象。
+\end{enumerate}
+
+\noindent 3. 三角波的分解
+
+对于幅度为 $E$、周期为 $T$ 的对称三角波信号，其傅里叶级数展开式通常只包含奇次谐波分量，且谐波幅度随谐波次数 $n$ 的平方成反比衰减。
+
+其傅里叶级数展开（以正弦形式为例）为：
+\begin{equation}
+    f(t) = \frac{8E}{\pi^2} \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)^2} \sin((2k+1)\omega_0 t)
+\end{equation}
+即：
+\[
+f(t) = \frac{8E}{\pi^2} \left( \sin(\omega_0 t) - \frac{1}{9}\sin(3\omega_0 t) + \frac{1}{25}\sin(5\omega_0 t) - \dots \right)
+\]
+
+主要特性分析：
+\begin{enumerate}
+    \item 对称三角波信号只包含奇次谐波 ($n=1, 3, 5, \dots$)，不含偶次谐波。
+    \item 第 $n$ 次谐波的幅度与 $1/n^2$ 成正比。相比于方波（幅度按 $1/n$ 衰减），三角波的高次谐波分量衰减得更快，能量更集中在基波和低次谐波上。
+    \item 由于高频分量衰减快，三角波的时域波形比方波更加平滑，没有跳变点。
+\end{enumerate}
+
+\subsection{实验步骤}
+
+\noindent 1. 任务一：方波信号的分解
+
+\begin{enumerate}
+    \item 使用信号源模块 S2 产生幅度 2V、频率 500Hz、占空比 50\% 和 40\% 的方波信号，连接到数字信号处理模块。
+    \item 分别观察占空比为 50\% 和 40\% 的方波信号的谐波分量，记录并拍照保存示波器波形。
+\end{enumerate}
+
+\noindent 2. 任务二：方波信号的合成
+
+\begin{enumerate}
+    \item 使用数字信号处理模块 S4 的谐波合成功能，观察不同谐波数量对合成方波信号的影响。
+    \item 观察合成后的方波信号波形，记录并拍照保存示波器波形。
+\end{enumerate}
+
+\noindent 3. 任务三：三角波信号的分解与合成
+
+\begin{enumerate}
+    \item 设置信号源及频率计模块S2，使P2是幅度为2V、频率400Hz的三角波。
+    \item 参照步骤（一）（二）的内容，自行设置并画表格，记录三角波分解与合成的相关数据，并记录合成波形。
+\end{enumerate}
+
+
+\subsection{实验结果及结论}
+
+\noindent 1. 任务一：方波信号的分解
+
+\begin{table}[H]
+\centering
+\caption{方波信号谐波分量测量结果（占空比 50\%）}
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+谐波频率        & 1f   & 2f & 3f   & 4f & 5f   & 6f & 7f   \\
+理论值 (电压峰峰值) & 2.55 & 0  & 0.85 & 0  & 0.51 & 0  & 0.36 \\
+测量值 (电压峰峰值) & 2.76 & 0  & 1.16 & 0  & 0.88 & 0  & 0.62 
+\end{tblr}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{方波信号谐波分量测量结果（占空比 40\%）}
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+谐波频率        & 1f   & 2f   & 3f   & 4f   & 5f & 6f   & 7f   \\
+理论值 (电压峰峰值) & 2.42 & 0.75 & 0.50 & 0.61 & 0  & 0.40 & 0.22 \\
+测量值 (电压峰峰值) & 2.64 & 1.12 & 0.80 & 0.92 & 0  & 0.72 & 0.56 
+\end{tblr}
+\end{table}
+
+观察占空比为50\%时，1、3、5、7次谐波的如图\ref{fig:waveform_square_50}所示。
+
+\begin{figure}[H]
+    \centering
+    \subfigure[1次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/d574c08b782d770e4b4c203ae744f0eb.jpg}}
+    \hfill
+    \subfigure[3次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/e26e715ee30b702c0f785a8f9aec521f.jpg}}
+    \hfill
+    \subfigure[5次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/e6cf1a4cc6c6c8348b5f3c348315ddbb.jpg}}
+    \hfill
+    \subfigure[7次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/cc2ea317fa3e12dd25be04c3fdae42f0.jpg}}
+    \caption{方波信号（占空比50\%）各次谐波波形}
+    \label{fig:waveform_square_50}
+\end{figure}
+
+\noindent 2. 任务二：方波信号的合成
+
+观察方波的合成图像如图\ref{fig:waveform_square_synthesis}所示。
+
+
+\begin{figure}[H]
+    \centering
+    \subfigure[基波与三次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/cb76a4ab2062d074b592bfae1fe3db36.jpg}}
+    \hfill
+    \subfigure[三次与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/10654f04390558d7e862c9a2ab3f6b65.jpg}}
+    \hfill
+    \subfigure[基波与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/b220f529f01eb8b8b8bdaa2a7b58fadc.jpg}}
+    \hfill
+    \subfigure[基波、三次与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/5113f4783a4eba9ead3fc7630cb9129e.jpg}}
+    \\[6pt]
+    \subfigure[所有谐波的合成]{\includegraphics[width=0.23\textwidth]{pic_7/ba91b366996a0c6ddc5943dc42bafc25.jpg}}
+    \hfill
+    \subfigure[无三次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/9ffeecd388093f23a826485156b99930.jpg}}
+    \hfill
+    \subfigure[无五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/0d5a60ee378b8f3785d408c6694f67d8.jpg}}
+    \hfill
+    \subfigure[无八次以上高次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/0e900bcc76c153828ff9a22b891b6681.jpg}}
+    \caption{方波信号合成波形}
+    \label{fig:waveform_square_synthesis}
+\end{figure}
+
+\noindent 3. 任务三：三角波信号的分解与合成
+
+\begin{table}[H]
+\centering
+\caption{三角波信号谐波分量测量结果}
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+谐波频率        & 1f   & 2f & 3f   & 4f & 5f    & 6f & 7f    \\
+理论值 (电压峰峰值) & 1.62 & 0  & 0.18 & 0  & 0.065 & 0  & 0.033 \\
+测量值 (电压峰峰值) & 1.88 & 0  & 0.47 & 0  & 0.360 & 0  & 0.340 
+\end{tblr}
+\end{table}
+
+其中，观察三角波1、3、5、7次谐波如图\ref{fig:waveform_triangle_harmonics}所示。
+
+\begin{figure}[H]
+    \centering
+    \subfigure[1次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/263b968b409a2affa6e2c2919eb7c722.jpg}}
+    \hfill
+    \subfigure[3次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/e42c110c06678ddc48a061aa081f48f0.jpg}}
+    \hfill
+    \subfigure[5次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/1375ff225d39f601c63a4b70b70eb5d1.jpg}}
+    \hfill
+    \subfigure[7次谐波]{\includegraphics[width=0.23\textwidth]{pic_7/d7ff25e45ec9c03c17206beebce453b6.jpg}}
+    \caption{三角波信号各次谐波波形}
+    \label{fig:waveform_triangle_harmonics}
+\end{figure}
+
+
+观察三角波的合成图像如图\ref{fig:waveform_triangle_synthesis}所示。
+
+\begin{figure}[H]
+    \centering
+    \subfigure[基波与三次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/c41b13471c3bf178b3c7969a94e7d8d0.jpg}}
+    \hfill
+    \subfigure[三次与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/a6c6ec9d2573eef19ae4ac4c3835aed3.jpg}}
+    \hfill
+    \subfigure[基波与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/936dfce06625e0019ce729998b994d70.jpg}}
+    \hfill
+    \subfigure[基波、三次与五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/67881c711d102604b478a41ff7100630.jpg}}
+    \\[6pt]
+    \subfigure[所有谐波的合成]{\includegraphics[width=0.23\textwidth]{pic_7/7046c295710222d5dbdd52a590784b4b.jpg}}
+    \hfill
+    \subfigure[无三次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/7757fc13ef61e56290c862c64ab68cea.jpg}}
+    \hfill
+    \subfigure[无五次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/7ad1149eb7ec8f70b6b2ca0f1512e458.jpg}}
+    \hfill
+    \subfigure[无八次以上高次谐波合成]{\includegraphics[width=0.23\textwidth]{pic_7/e37fa36212d306f95d14bccc2a597784.jpg}}
+    \caption{三角波信号合成波形}
+    \label{fig:waveform_triangle_synthesis}
+\end{figure}
+
+\subsection{实验程序及运行结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_7/PixPin_2025-12-19_22-08-00.png}
+    \caption{任务要求}
+\end{figure}
+
+\noindent 1. 问题一
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_7/Figure_1.png}
+    \caption{问题一}
+    \label{fig:q1_square_synthesis}
+\end{figure}
+
+\noindent 2. 问题二
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_7/Figure_2.png}
+    \caption{问题二}
+    \label{fig:q2_triangle_synthesis}
+\end{figure}
+
+\noindent 3. 问题三
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_7/Figure_3.png}
+    \caption{问题三}
+    \label{fig:q3_triangle_harmonics}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=MATLAB代码,label=lst:waveform_synthesis_code]
+%stem()
+
+N = 10;
+k = -N:N;
+x = (k>=-2 & k<2);
+stem(k,x,"filled"),xlim([-10,10])
+w = -3*pi:0.01:3*pi;
+X = x*exp(-1j*k'*w);
+figure;
+plot(w,abs(X));
+
+
+%% FFT
+tic;
+N = 1024;
+t_lengh = 40;
+T = t_lengh/N;
+t = (0:N-1)*T-t_lengh/2;
+x = (t>=-2 & t<=2);
+plot(t,x);
+w_length = 2*pi/T;
+W = w_length/N;
+X = T*fft(x,N);
+X = fftshift(X);
+figure;
+w = (0:N-1)*W-w_length/2;
+plot(w,abs(X));
+toc;
+%% T1
+clc
+clear
+close all
+
+N = 1024;
+t_lengh = 40;
+T = t_lengh/N;
+t = (0:N-1)*T-t_lengh/2;
+x = f_T1(t);
+w_length = 2*pi/T;
+w = linspace(-w_length/2,w_length/2,N);
+
+tic
+F = T * x * exp(-1j*t'*w);
+t1 = toc;
+disp(["数值法:",t1])
+
+W = w_length/N;
+tic
+X = T*fft(x,N);
+X = fftshift(X);
+t2 = toc;
+disp(["FFT:",t2])
+
+
+% 设置图形参数
+set(groot, 'DefaultFigureColor', 'white');
+set(groot, 'DefaultAxesFontSize', 12);
+set(groot, 'DefaultLineLineWidth', 1.5);
+
+figure('Position', [100, 100, 1200, 400], 'Color', 'white')
+
+% 图1：原信号
+subplot(1, 3, 1)
+plot(t, x, 'r-', 'LineWidth', 1)
+xlabel('时间 t (s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('幅度', 'FontSize', 12, 'FontWeight', 'bold')
+title('(a) 时域信号', 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-10, 10])
+ylim([-0.5, 2.2])
+% 添加信号表达式
+text(-9, 1.9, 'x(t) = 2·sinc(2(t-1))', 'FontSize', 11, ...
+     'BackgroundColor', [0.95, 0.95, 0.95], 'EdgeColor', 'none')
+
+% 图2：FFT幅频
+subplot(1, 3, 2)
+plot(w, abs(X), 'b-', 'LineWidth', 1)
+xlabel('角频率 \omega (rad/s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('|X(\omega)|', 'FontSize', 12, 'FontWeight', 'bold')
+title('(b) FFT幅频特性', 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-15, 15])
+text(8, max(abs(X))*0.8, sprintf('用时: %.6f秒', t2), ...
+     'FontSize', 11, 'Color', 'black', 'FontWeight', 'bold', ...
+      'EdgeColor', 'none', ...
+     'HorizontalAlignment', 'right')
+
+% 图3：数值计算幅频
+subplot(1, 3, 3)
+plot(w, abs(F), 'b-', 'LineWidth', 1)
+xlabel('角频率 \omega (rad/s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('|X(\omega)|', 'FontSize', 12, 'FontWeight', 'bold')
+title('(c) 数值积分幅频特性', 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-15, 15])
+
+% 调整子图间距
+set(gcf, 'Position', [100, 100, 1200, 400])
+text(8, max(abs(X))*0.8, sprintf('用时: %.6f秒', t1), ...
+     'FontSize', 11, 'Color', 'black', 'FontWeight', 'bold', ...
+      'EdgeColor', 'none', ...
+     'HorizontalAlignment', 'center')
+
+% 添加整体标题
+sgtitle('傅里叶变换方法对比', 'FontSize', 16, 'FontWeight', 'bold')
+
+
+function a = f_T1(t)
+    a = sinc(2*(t-1))*2;
+end
+
+
+%% T2
+clc
+clear
+
+
+N = 1024;
+t_lengh = 40;
+T = t_lengh/N;
+t = (0:N-1)*T-t_lengh/2;
+x = f_T2(t);
+w_length = 2*pi/T;
+w = linspace(-w_length/2,w_length/2,N);
+
+tic
+F = T * x * exp(-1j*t'*w);
+t1 = toc;
+disp(["数值法:",t1])
+
+W = w_length/N;
+tic
+X = T*fft(x,N);
+X = fftshift(X);
+t2 = toc;
+disp(["FFT:",t2])
+
+
+% 设置图形参数
+set(groot, 'DefaultFigureColor', 'white');
+set(groot, 'DefaultAxesFontSize', 12);
+set(groot, 'DefaultLineLineWidth', 1.5);
+
+figure('Position', [100, 100, 1200, 400], 'Color', 'white')
+
+% 图1：原信号
+subplot(1, 3, 1)
+plot(t, x, 'r-', 'LineWidth', 1)
+xlabel('时间 t (s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('幅度', 'FontSize', 12, 'FontWeight', 'bold')
+title('(a) 时域信号', 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-10, 10])
+ylim([-0.5, 2.2])
+% 添加信号表达式
+text(-9, 1.9, 'x(t) = 2·sinc(2(t-1))', 'FontSize', 11, ...
+     'BackgroundColor', [0.95, 0.95, 0.95], 'EdgeColor', 'none')
+
+% 图2：FFT幅频
+subplot(1, 3, 2)
+plot(w, abs(X), 'b-', 'LineWidth', 1)
+xlabel('角频率 \omega (rad/s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('|X(\omega)|', 'FontSize', 12, 'FontWeight', 'bold')
+title('(b) FFT幅频特性', 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-15, 15])
+text(8, max(abs(X))*0.8, sprintf('用时: %.6f秒', t2), ...
+     'FontSize', 11, 'Color', 'black', 'FontWeight', 'bold', ...
+      'EdgeColor', 'none', ...
+     'HorizontalAlignment', 'center')
+
+
+% 图3：数值计算幅频
+subplot(1, 3, 3)
+plot(w, abs(F), 'b-', 'LineWidth', 1)
+xlabel('角频率 \omega (rad/s)', 'FontSize', 12, 'FontWeight', 'bold')
+ylabel('|X(\omega)|', 'FontSize', 12, 'FontWeight', 'bold')
+title('(c) 数值积分幅频特性,用时%f',t2, 'FontSize', 14, 'FontWeight', 'bold')
+grid on
+box on
+xlim([-15, 15])
+text(8, max(abs(X))*0.8, sprintf('用时: %.6f秒', t1), ...
+     'FontSize', 11, 'Color', 'black', 'FontWeight', 'bold', ...
+      'EdgeColor', 'none', ...
+     'HorizontalAlignment', 'center')
+
+% 调整子图间距
+set(gcf, 'Position', [100, 100, 1200, 400])
+
+% 添加整体标题
+sgtitle('傅里叶变换方法对比', 'FontSize', 16, 'FontWeight', 'bold')
+
+
+
+function a = f_T2(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < -2);
+    idx2 = (t >= -2) & (t < -1);
+    idx3 = (t >= -1) & (t < 1);
+    idx4 = (t >= 1) & (t < 2);
+    idx5 = (t >= 2);
+    
+    a(idx1) = 0;
+    a(idx2) = t(idx2)+2;
+    a(idx3) = 1;
+    a(idx4) = 2-t(idx4);
+    a(idx5) = 0;
+end
+
+%% T3
+clc
+clear
+close all
+
+N = 1024;
+t_lengh = 40;
+T = t_lengh/N;
+t = (0:N-1)*T-t_lengh/2;
+x = f_T3(t);
+x2 = f_T3(t./2);
+x3 = f_T3(t.*2);
+w_length = 2*pi/T;
+w = linspace(-w_length/2,w_length/2,N);
+
+tic
+F = T * x * exp(-1j*t'*w);
+F2 = T * x2 * exp(-1j*t'*w);
+F3 = T * x3 * exp(-1j*t'*w);
+t_numeric = toc;
+disp(["数值法:",t_numeric])
+
+W = w_length/N;
+tic
+X = T*fft(x,N);
+X = fftshift(X);
+
+X2 = T*fft(x2,N);
+X2 = fftshift(X2);
+
+X3 = T*fft(x3,N);
+X3 = fftshift(X3);
+
+t_fft = toc;
+disp(["FFT:",t_fft])
+
+
+figure('Position', [100, -400, 1000, 600], 'Color', 'white')
+
+% 第一行：x(t)的信号
+subplot(3, 3, 1)
+plot(t, x, 'b-', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('幅度')
+title('x(t)')
+grid on
+box on
+xlim([-5, 5])
+ylim([-0.1, 1.1])
+
+subplot(3, 3, 2)
+plot(w, abs(X), 'r-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('FFT幅频',t_fft)
+grid on
+box on
+xlim([-30, 30])
+
+subplot(3, 3, 3)
+plot(w, abs(F), 'g-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('数值积分幅频',t_numeric)
+grid on
+box on
+xlim([-30, 30])
+
+% 第二行：x(t/2)的信号
+subplot(3, 3, 4)
+plot(t, x2, 'b-', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('幅度')
+title('x(t/2)')
+grid on
+box on
+xlim([-5, 5])
+ylim([-0.1, 1.1])
+
+subplot(3, 3, 5)
+plot(w, abs(X2), 'r-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('FFT幅频')
+grid on
+box on
+xlim([-30, 30])
+
+subplot(3, 3, 6)
+plot(w, abs(F2), 'g-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('数值积分幅频')
+grid on
+box on
+xlim([-30, 30])
+
+% 第三行：x(2t)的信号
+subplot(3, 3, 7)
+plot(t, x3, 'b-', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('幅度')
+title('x(2t)')
+grid on
+box on
+xlim([-5, 5])
+ylim([-0.1, 1.1])
+
+subplot(3, 3, 8)
+plot(w, abs(X3), 'r-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('FFT幅频')
+grid on
+box on
+xlim([-30, 30])
+
+subplot(3, 3, 9)
+plot(w, abs(F3), 'g-', 'LineWidth', 1.5)
+xlabel('角频率 \omega')
+ylabel('|X(\omega)|')
+title('数值积分幅频')
+grid on
+box on
+xlim([-30, 30])
+
+function a = f_T3(t)
+    a = heaviside(t+0.5)-heaviside(t-0.5);
+end    
+\end{lstlisting}
+
+\subsection{思考题}
+
+\noindent 1.方波信号在哪些谐波分量上幅度为零？请画出基波信号频率为5KHz的矩形脉冲信号的频谱图（取最高频率点为10次谐波）
+
+解：
+
+（1） 对于占空比为 50\% 的标准方波信号，其偶次谐波分量（即 $2f_0, 4f_0, 6f_0, \dots$）的幅度理论上为零。
+
+（2） 基波频率 $f_0 = 5\text{kHz}$ 的方波信号频谱如图\ref{fig:square_wave_spectrum}所示：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_7/Figure_11.png}
+    \caption{基波频率为5KHz的方波信号频谱}
+    \label{fig:square_wave_spectrum}
+\end{figure}
+
+\noindent 2.要提取一个$ \frac{\tau}{T} = 1/4 $的矩形脉冲信号的基波和2、3次谐波，以及4次以上的高次谐波，你会选用几个什么类型（低通？带通？...）的滤波器？
+
+解：
+
+针对 $\frac{\tau}{T}=1/4$ 的矩形脉冲信号，提取不同谐波需选用的滤波器：
+
+\begin{enumerate}
+    \item 提取基波：1个带通滤波器（中心频率为基波频率 $f_0$）；
+    \item 提取2次谐波：1个带通滤波器（中心频率为 $2f_0$）；
+    \item 提取3次谐波：1个带通滤波器（中心频率为 $3f_0$）；
+    \item 提取4次以上高次谐波：1个高通滤波器（截止频率略低于 $4f_0$）。
+\end{enumerate}

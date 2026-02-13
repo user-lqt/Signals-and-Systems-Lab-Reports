@@ -1,0 +1,370 @@
+\section{实验五 \quad 抽样定理与信号恢复}
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 观察离散信号频谱，了解其频谱特点。
+    \item 验证抽样定理并恢复原信号。    
+\end{enumerate}
+
+
+\subsection{实验器材}
+\begin{enumerate}
+    \item 双踪示波器
+    \item 信号源及频率计模块
+    \item 抽样定理及滤波器模块
+\end{enumerate}
+
+
+\subsection{实验原理}
+
+\noindent 1. 抽样定理
+
+抽样定理（奈奎斯特定理）阐述了连续信号离散化及重构的条件。对于最高频率为 $f_m$ 的带限信号，若采样频率 $f_s$ 满足 $f_s \ge 2f_m$，则采样信号包含了原信号的全部信息，且频谱不发生混叠。此时，通过截止频率 $f_c$ ($f_m < f_c < f_s - f_m$) 的理想低通滤波器，即可从采样信号中无失真地恢复出原始连续信号。若 $f_s < 2f_m$，则会产生频谱混叠现象。
+
+\noindent 2.同步抽样与异步抽样
+
+S3模块有同步和异步两种抽样方式。同步抽样是指抽样时钟与连续信号是由同一晶振源产生，而异步是指连续信号与抽样时钟是不同源的关系。在信号恢复阶段，模块采用8阶有源低通滤波器对抽样后的信号进行滤波恢复，滤波器电路原理图如图5-6所示。
+
+实验中异步抽样频率范围为：$1.25\text{kHz} \sim 35\text{kHz}$。
+
+\subsection{实验步骤}
+
+\noindent 1. 任务一：观察抽样信号波形
+
+（1）准备模拟信号源：将 S2 模块扫频开关 S3 置 “OFF”，调节 “ROL1” 和 “模拟输出幅度调节” 旋钮，使 P2 输出 1KHz、2V 的正弦波；  
+
+（2）连接信号：将模拟信号源 P2 与抽样定理模块 S3 的连续信号输入点 P17 相连；  
+
+（3）观察抽样信号：将开关 S2 拨至 “异步”，用示波器查看 TP20 处的抽样信号，调整电位器 W1 改变抽样频率，观察波形变化（注：“异步” 贴近实际但波形不稳定，“同步” 为同一时钟源、波形稳定）。
+
+（4）开关S2拨至“同步”，连接信号源及频率计模块S2中P5与抽样定理模块S3上外部开关输入点P18。用示波器的两通道分别观察模拟信号输出端P2、抽样信号输出波形TP20，调整按钮S7改变抽样频率，观察抽样信号的变化情况。填表。
+
+\noindent 2. 任务二：验证抽样定理与信号恢复
+
+（1）连接模块S3的P20和P19。
+
+（2） 用示波器接原始抽样信号输入点TP17、恢复信号输出点TP22。
+
+（3）改变抽样时钟信号，对比观察信号恢复情况。
+
+
+
+\subsection{实验结果及结论}
+
+\noindent 1. 任务一：观察抽样信号波形
+
+异步抽样波形：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pic_5/bf178b91c02c1b7254793f7617498db4.jpg}
+    \caption{异步抽样波形}
+    \label{fig:async_sampling_waveform}
+\end{figure}
+
+同步抽样波形：
+
+
+\begin{figure}[H]
+    \centering
+    \subfigure[1 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/9817c9b4a26781cb25edb53139fea2b1.jpg}}
+    \hfill
+    \subfigure[2 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/0ea55ddec08a3fc04104253cc7126586.jpg}}
+    \\
+    \subfigure[4 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/5fa9ba6991e782253aae7eac5e92e670.jpg}}
+    \hfill
+    \subfigure[8 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/946e24e9dfd382c0a245e5d446092f3b.jpg}}
+    \caption{同步抽样波形}
+    \label{fig:sync_sampling_waveforms}
+\end{figure}
+
+
+\noindent 2. 任务二：验证抽样定理与信号恢复
+
+黄色波形为原始抽样信号，蓝色波形为恢复信号。
+
+\begin{figure}[H]
+    \centering
+    \subfigure[1 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/f75ac8eb7eb45367e14a3cddbb58987a.jpg}}
+    \hfill
+    \subfigure[2 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/db6064c9fb0626222abe57cdf18fa789.jpg}}
+    \\
+    \subfigure[4 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/4f0dcb36351de1bf11c0cc846d924859.jpg}}
+    \hfill
+    \subfigure[8 kHz 抽样]{\includegraphics[width=0.33\textwidth]{pic_5/800f0669727781088e7dae3dbb9de48d.jpg}}
+    \caption{信号恢复对比（黄：抽样信号，蓝：恢复信号）}
+    \label{fig:sampling_reconstruction}
+\end{figure}
+
+
+\noindent 3. 总结
+
+在抽样及恢复过程中，抽样率和滤波器分别对系统的影响如下：
+
+首先，抽样率 ($f_s$) 决定了信号离散化后是否发生频谱混叠。当抽样率满足奈奎斯特抽样定理 ($f_s \ge 2f_m$) 时，抽样信号的频谱是原信号频谱在频率轴上的周期延拓，且各延拓分量互不重叠，此时原信号的信息被完整保留，理论上可以无失真恢复。抽样率越高，频谱延拓分量之间的间隔越宽，对恢复滤波器的过渡带要求越低，越容易恢复原信号。反之，若抽样率过低 ($f_s < 2f_m$)，则会发生频谱混叠现象，即高频分量的频谱搬移到了低频段并与原信号频谱重叠，这种失真是不可逆的，会导致恢复出的信号波形严重失真。
+
+其次，低通重建滤波器负责从抽样信号中还原出连续信号。其主要作用是滤除抽样产生的各次高频镜像频谱，只保留原信号的基波频谱分量。滤波器的截止频率 ($f_c$) 选择至关重要，理想情况下应介于原信号最高频率和抽样频率减去原信号最高频率之间 ($f_m < f_c < f_s - f_m$)。如果截止频率过低，会滤除原信号的高频成分，导致信号边缘变平滑；如果截止频率过高，则无法完全滤除高频镜像分量，导致恢复信号中混入高频噪声，波形出现“台阶”或抖动。此外，滤波器的阶数越高，其幅频特性越接近理想低通滤波器，恢复出的信号质量也就越好。
+
+
+
+
+
+\subsection{实验程序及运行结果}
+\begin{figure}[H]
+    \centering
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_5/PixPin_2025-12-09_19-57-07.png}}
+    \hfill
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_5/PixPin_2025-12-09_19-57-26.png}}
+    \caption{任务要求}
+\end{figure}
+
+
+\noindent 1. 问题一
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_5/Figure_1.png}
+    \caption{问题一}
+    \label{fig:q1_answer}
+\end{figure}
+
+\noindent 2. 问题二
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_5/Figure_2.png}
+    \caption{问题二}
+    \label{fig:q2_answer}
+\end{figure}
+
+\noindent 3. 问题三
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_5/Figure_3.png}
+    \caption{问题三}
+    \label{fig:q3_answer}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=MATLAB代码,label=lst:q3_code]
+%% T1
+clc
+clear
+
+delta = 0.001;
+t = -5:delta:5;
+Ts = 0.1;
+T = -5:Ts:5;
+w = -100:0.01:100;
+wc = pi;
+
+
+f_continuous = sinc(t/pi);
+fs = sinc(T/pi);
+
+F = Ts*fs*exp(-1j*T'*w);
+
+f = (Ts*wc/pi)*fs*sinc(wc/pi*(ones(length(T),1)*t - T'*ones(1,length(t)) ));
+
+% 创建图形
+figure;
+
+% 子图1: 采样信号
+subplot(4, 1, 1)
+stem(T, fs, 'filled', 'LineWidth', 1, 'MarkerSize', 2)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+xlabel('时间 t')
+ylabel('幅度')
+title('采样信号与原始连续信号')
+legend('采样点 fs', '原始信号 f_{continuous}')
+grid on
+xlim([-5, 5])
+
+% 子图: 逆变换信号
+subplot(4, 1, 2)
+plot(t, f, 'b', 'LineWidth', 1)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+legend('还原的信号', '原始信号 f_{continuous}')
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('还原的信号')
+grid on
+xlim([-5, 5])
+
+% 子图2: 频谱
+subplot(4, 1, 3)
+plot(w, abs(F), 'b', 'LineWidth', 1)
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('采样信号的频谱')
+grid on
+xlim([-100, 100])
+
+% 子图3: 重建误差
+subplot(4, 1, 4)
+plot(t, f - f_continuous, 'r', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('误差')
+title('重建信号与原始信号的误差')
+grid on
+xlim([-5, 5])
+
+% 调整子图间距
+sgtitle('信号采样与重建分析')
+
+%% T2
+
+clc
+clear
+
+delta = 0.001;
+t = -pi:delta:pi;
+Ts = 0.1;
+T = -pi:Ts:pi;
+w = -100:0.01:100;
+wc = pi;
+
+
+f_continuous = f_T2(t);
+fs = f_T2(T);
+
+F = Ts*fs*exp(-1j*T'*w);
+
+f = (Ts*wc/pi)*fs*sinc(wc/pi*(ones(length(T),1)*t - T'*ones(1,length(t)) ));
+
+% 创建图形
+figure;
+
+% 子图1: 采样信号
+subplot(4, 1, 1)
+stem(T, fs, 'filled', 'LineWidth', 1, 'MarkerSize', 2)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+xlabel('时间 t')
+ylabel('幅度')
+title('采样信号与原始连续信号')
+legend('采样点 fs', '原始信号 f_{continuous}')
+grid on
+xlim([-5, 5])
+
+% 子图: 逆变换信号
+subplot(4, 1, 2)
+plot(t, f, 'b', 'LineWidth', 1)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+legend('还原的信号', '原始信号 f_{continuous}')
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('还原的信号')
+grid on
+xlim([-5, 5])
+
+% 子图2: 频谱
+subplot(4, 1, 3)
+plot(w, abs(F), 'b', 'LineWidth', 1)
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('采样信号的频谱')
+grid on
+xlim([-100, 100])
+
+% 子图3: 重建误差
+subplot(4, 1, 4)
+plot(t, f - f_continuous, 'r', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('误差')
+title('重建信号与原始信号的误差')
+grid on
+xlim([-5, 5])
+
+% 调整子图间距
+sgtitle('信号采样与重建分析')
+
+function a=f_T2(t)
+    a = (1+cos(t))./2;
+end
+%% T3
+
+clc
+clear
+
+delta = 0.001;
+t = -pi:delta:pi;
+Ts = 0.05;
+T = -1:Ts:2;
+w = -200:0.01:200;
+wc = 80;
+
+
+f_continuous = f_T3(t);
+fs = f_T3(T);
+
+F = Ts*fs*exp(-1j*T'*w);
+
+f = (Ts*wc/pi)*fs*sinc(wc/pi*(ones(length(T),1)*t - T'*ones(1,length(t)) ));
+
+% 创建图形
+figure;
+
+% 子图1: 采样信号
+subplot(4, 1, 1)
+stem(T, fs, 'filled', 'LineWidth', 1, 'MarkerSize', 2)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+xlabel('时间 t')
+ylabel('幅度')
+title('采样信号与原始连续信号')
+legend('采样点 fs', '原始信号 f_{continuous}')
+grid on
+xlim([-5, 5])
+
+% 子图: 逆变换信号
+subplot(4, 1, 2)
+plot(t, f, 'b', 'LineWidth', 1)
+hold on
+plot(t, f_continuous, 'r--', 'LineWidth', 1)
+legend('还原的信号', '原始信号 f_{continuous}')
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('还原的信号')
+grid on
+xlim([-5, 5])
+
+% 子图2: 频谱
+subplot(4, 1, 3)
+plot(w, abs(F), 'b', 'LineWidth', 1)
+xlabel('频率 \omega')
+ylabel('|F(\omega)|')
+title('采样信号的频谱')
+grid on
+xlim([-200, 200])
+
+% 子图3: 重建误差
+subplot(4, 1, 4)
+plot(t, f - f_continuous, 'r', 'LineWidth', 1.5)
+xlabel('时间 t')
+ylabel('误差')
+title('重建信号与原始信号的误差')
+grid on
+xlim([-5, 5])
+
+% 调整子图间距
+sgtitle('信号采样与重建分析')
+
+function a=f_T3(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < -1);
+    idx2 = (t >= -1) & (t < 0);
+    idx3 = (t >= 0) & (t < 1);
+    idx4 = (t >= 1) & (t < 2);
+    idx5 = (t >= 2);
+    
+    a(idx1) = 0;
+    a(idx2) = 2;
+    a(idx3) = 1;
+    a(idx4) = 2;
+    a(idx5) = 0;
+end
+\end{lstlisting}

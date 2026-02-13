@@ -1,0 +1,289 @@
+\section{实验一 \quad 常用信号分类与观察}
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 熟悉并掌握常用信号的分类方法和基本特性
+    \item 学会用示波器测量常用波形的基本参数，了解信号及信号的特性
+    \item 学习使用MATLAB生成和观察各种典型信号
+\end{enumerate}
+
+\subsection{实验器材}
+
+\begin{enumerate}
+    \item 数字信号处理模块S4 \quad 1块
+    \item 双踪示波器\quad 1台
+\end{enumerate}
+
+\subsection{实验原理}
+
+
+本实验对常用信号及其特性进行系统的分析与研究。信号可以表示为一个或多个变量的函数。在本实验中，我们重点研究一维信号，即以时间为自变量的信号。
+
+常用的基本信号包括：指数信号、正弦信号、指数衰减正弦信号、抽样信号（Sa函数）、钟形信号（高斯信号）、脉冲信号（矩形脉冲、单位冲激等）。这些信号在实际应用中具有广泛的代表性和重要性。通过对这些典型信号的观察与测量，可以掌握信号的基本特征参数（如幅度、频率、周期、相位等），为后续的系统分析奠定基础。
+
+1. 指数信号
+
+指数信号的表达式为：
+\[x(t) = A e^{\alpha t}\]
+其中，$A$为幅度，$\alpha$为指数增长或衰减系数。当$\alpha > 0$时，信号呈指数增长；当$\alpha < 0$时，信号呈指数衰减。
+
+2. 指数衰减正弦信号
+
+指数衰减正弦信号的表达式为：
+$$
+f\left( t \right) \ =\ \left\{ \begin{array}{l}
+    0,\left( t<0 \right)\\
+    Ke^{-at}\sin \left( \omega t \right) ,\left( t>0 \right)\\
+\end{array} \right. 
+$$
+其中，$K$为幅度，$\alpha$为衰减系数，$\omega$为角频率。
+
+3. 抽样信号
+
+抽样信号的表达式为：
+\[Sa(t) = \frac{\sin(t)}{t}\]
+
+该函数为偶函数，在$t = \pm\pi, \pm2\pi, \ldots, \pm n\pi$时，函数值为零。该函数在很多应用场合具有独特的作用。
+
+4. 钟形信号（高斯信号）
+
+钟形信号的表达式为：
+\[ f(t) = A e^{-\left(\frac{t}{\tau}\right)^2} \]
+其中，$A$为幅度，$\tau$为参数，控制信号的宽度。
+
+
+
+
+
+\subsection{实验步骤}
+
+\noindent 1. 预备工作：将拨码开关SW1置为“0000 0001”，打开实验箱及模块电源，按下复位键S2加载常用信号观测功能。
+
+\noindent 2. 观察指数信号，并测量对应a, k参数
+
+（1）拨码开关S3第1位拨为“1”，其他开关拨为“0”，用示波器在TP1观察输出的指数信号,并分析测量其对应的频率a、k 参数。
+
+（2）拨码开关S3第2位拨为“1”，其他开关拨为“0”。观察指数信号波形的变化，分析原因。
+
+\noindent 3. 观察指数衰减正弦信号
+
+（1）拨码开关S3第3位拨为“1”，其他开关拨为“0”，用示波器在TP1观察输出的指数衰减正弦信号。
+
+（2）调整拨码开关S3第4位，观察指数衰减正弦信号波形的变化，分析原因。
+
+\noindent 4. 观察抽样信号
+
+（1）拨码开关S3第5位拨为“1”，其他开关拨为“0”，用示波器在TP1观察输出的抽样信号。
+
+（2）调整拨码开关S3第6位，观察抽样信号波形的变化，分析原因。
+
+\noindent 5. 观察钟形信号
+
+（1）拨码开关S3第7位拨为“1”，其他开关拨为“0”，用示波器在TP1观察输出的钟形信号。
+
+（2）调整拨码开关S3第8位，观察钟形信号波形的变化，分析原因。
+
+\subsection{实验数据}
+
+1. 常用信号的观察：
+\begin{figure}[H]
+    \centering
+    \subfigure[指数增长信号]{\includegraphics[width=0.48\textwidth]{pic_1/aae75be2bbcca706826e03f085676977.jpg}\label{fig:sig1}}
+    \hfill
+    \subfigure[指数衰减信号]{\includegraphics[width=0.48\textwidth]{pic_1/04dfc1827a74749ccbaec8aff2351f2e.jpg}\label{fig:sig2}}\\[6pt]
+    \subfigure[指数增长正弦信号]{\includegraphics[width=0.48\textwidth]{pic_1/e82fe569053563e01ca97e8c544de48c.jpg}\label{fig:sig3}}
+    \hfill
+    \subfigure[指数衰减正弦信号]{\includegraphics[width=0.48\textwidth]{pic_1/a653ed9739495efa4dfa1901041a3750.jpg}\label{fig:sig4}}\\[6pt]
+    \subfigure[抽样信号]{\includegraphics[width=0.48\textwidth]{pic_1/13e9052f6d7d7d92b23a31d39cdbd08f.jpg}\label{fig:sig5}}
+    \hfill
+    \subfigure[钟形信号]{\includegraphics[width=0.48\textwidth]{pic_1/5284863b7f3f617f5282a1ead3b3da56.jpg}\label{fig:sig6}}
+    \caption{常用信号观察}
+    \label{fig:signals_3x2}
+\end{figure}
+
+2. 信号参数测量结果
+
+原始数据：
+
+指数增长函数：
+\begin{table}[H]
+\centering
+\caption{指数增长函数数据}
+\begin{tabular}{|c|c|c|c|c|c|} 
+\hline
+t/$\mu$s & -800 & -720 & -500 & 0~   & 50    \\
+\hline
+U/ V      & 0.56 & 0.72 & 1.12 & 3.84 & 4.32  \\
+\hline
+\end{tabular}
+\end{table}
+
+指数衰减函数：
+
+\begin{table}[H]
+\centering
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+t/$\mu$s & 100  & 300 & 400  & 500~ & 600  & 700  \\
+U/ V      & 3.92 & 2.4 & 1.84 & 1.44 & 1.12 & 0.88 
+\end{tblr}
+\end{table}
+
+
+\subsection{实验结果及结论}
+
+1. 函数拟合结果：
+
+指数增长信号：$U(t) = 3.8200 \times e^{0.002379t}$
+
+指数衰减信号：$U(t) = 5.0373 \times e^{-0.002500t}$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_1/指数拟合.png}
+    \caption{指数函数拟合结果}
+    \label{fig:exp_fit}
+\end{figure}
+
+\subsection{实验程序及运行结果}
+
+其他函数MATLAB绘制结果：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_1/其他信号绘制.png}
+    \caption{其他函数MATLAB绘制结果}
+\end{figure}
+
+使用的MATLAB代码如下：
+
+1. 指数函数拟合代码：
+\begin{lstlisting}[language=Matlab,caption=指数函数拟合代码,label=lst:exp_fit]
+clear all;
+close all;
+clc;
+
+%% 指数增长信号
+
+t_growth = [-800, -720, -500, 0, 50]; 
+U_growth = [0.56, 0.72, 1.12, 3.84, 4.32]; 
+
+p_growth = polyfit(t_growth, log(U_growth), 1);
+A_growth = exp(p_growth(2));    
+alpha_growth = p_growth(1);    
+
+fprintf('指数增长: U(t) = %.4f * exp(%.6f * t)\n', A_growth, alpha_growth);
+
+
+t_fit = linspace(min(t_growth), max(t_growth), 100);
+U_fit = A_growth * exp(alpha_growth * t_fit);
+
+figure;
+subplot(1,2,1);
+plot(t_growth, U_growth, 'ro', 'MarkerSize', 8, 'LineWidth', 2);
+hold on;
+plot(t_fit, U_fit, 'b-', 'LineWidth', 1.5);
+grid on;
+xlabel('时间 (μs)');
+ylabel('电压 (V)');
+title('指数增长信号拟合');
+legend('实验数据', '拟合曲线');
+
+%% 指数衰减信号
+
+t_decay = [100, 300, 400, 500, 600, 700]; 
+U_decay = [3.92, 2.4, 1.84, 1.44, 1.12, 0.88];
+
+
+p_decay = polyfit(t_decay, log(U_decay), 1);
+A_decay = exp(p_decay(2));      
+alpha_decay = -p_decay(1);   
+
+fprintf('指数衰减: U(t) = %.4f * exp(-%.6f * t)\n', A_decay, alpha_decay);
+
+
+t_fit = linspace(min(t_decay), max(t_decay), 100);
+U_fit = A_decay * exp(-alpha_decay * t_fit);
+
+subplot(1,2,2);
+plot(t_decay, U_decay, 'ro', 'MarkerSize', 8, 'LineWidth', 2);
+hold on;
+plot(t_fit, U_fit, 'b-', 'LineWidth', 1.5);
+grid on;
+xlabel('时间 (μs)');
+ylabel('电压 (V)');
+title('指数衰减信号拟合');
+legend('实验数据', '拟合曲线');
+\end{lstlisting}
+
+
+2. 其他信号绘制代码：
+\begin{lstlisting}[language=Matlab,caption=其他信号绘制代码,label=lst:other_signals]
+clear all;
+close all;
+clc;
+
+figure;
+
+%% 指数增长正弦信号
+subplot(2,2,1);
+t1 = 0:0.01:10;
+K1 = 2;
+a1 = 0.3;
+omega1 = 2*pi;
+y1 = K1*exp(a1*t1) .* sin(omega1*t1);
+plot(t1, y1, 'b-', 'LineWidth', 2);
+grid on;
+xlabel('时间 t');
+ylabel('幅度');
+title('指数增长正弦信号 Ke^{at}sin(\omegat)');
+text(0.5, max(y1)*0.8, sprintf('K = %.1f\na = %.1f\n\\omega = 2\\pi', K1, a1), ...
+    'FontSize', 10, 'BackgroundColor', 'white', 'EdgeColor', 'black');
+
+%% 指数衰减正弦信号
+subplot(2,2,2);
+t2 = 0:0.01:10;
+K2 = 2;
+a2 = 0.3;
+omega2 = 2*pi;
+y2 = K2 * exp(-a2*t2) .* sin(omega2*t2);
+plot(t2, y2, 'b-', 'LineWidth', 2);
+hold on;
+grid on;
+xlabel('时间 t');
+ylabel('幅度');
+title('指数衰减正弦信号 Ke^{-at}sin(\omegat)');
+text(6, max(y2)*0.7, sprintf('K = %.1f\na = %.1f\n\\omega = 2\\pi', K2, a2), ...
+    'FontSize', 10, 'BackgroundColor', 'white', 'EdgeColor', 'black');
+
+%% 抽样信号 
+subplot(2,2,3);
+t3 = -4*pi:0.01:4*pi;
+t3(t3==0) = eps; 
+y3 = sin(t3)./t3;
+plot(t3, y3, 'b-', 'LineWidth', 2);
+grid on;
+xlabel('时间 t');
+ylabel('幅度');
+title('抽样信号 Sa(t) = sin(t)/t');
+
+
+%% 钟形信号
+subplot(2,2,4);
+t4 = -5:0.01:5;
+E = 1;
+tau = 1;
+y4 = E * exp(-(t4/tau).^2);
+plot(t4, y4, 'b-', 'LineWidth', 2);
+grid on;
+xlabel('时间 t');
+ylabel('幅度');
+title('钟形信号 Ee^{-(t/\tau)^2}');
+text(-3.5, 0.8, sprintf('E = %.1f\n\\tau = %.1f', E, tau), ...
+    'FontSize', 10, 'BackgroundColor', 'white', 'EdgeColor', 'black');
+\end{lstlisting}
+

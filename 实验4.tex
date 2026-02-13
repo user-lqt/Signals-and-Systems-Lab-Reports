@@ -1,0 +1,630 @@
+\section{实验四 \quad 有源、无源滤波器}
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 掌握有源滤波器和无源滤波器的基本原理和电路结构
+    \item 学习滤波器幅频特性的测量方法
+    \item 理解不同类型滤波器(低通、高通、带通、带阻)的频率选择特性
+\end{enumerate}
+
+
+\subsection{实验器材}
+\begin{enumerate}
+    \item 双踪示波器 \quad 1台
+    \item 信号源及频率计模块S2 \quad 1块
+    \item 滤波器模块S3 \quad 1块
+\end{enumerate}
+
+\subsection{实验原理}
+\noindent 1. 滤波器的基本原理
+
+滤波器是一种用于选择性通过特定频率范围信号的电路，其基本原理是利用电路元件（电阻、电容、电感、运算放大器等）对不同频率信号产生不同的阻抗，从而实现对信号频率成分的选择性传输或抑制。
+
+\noindent 2. 滤波电路的分类
+
+滤波器按频率选择特性可分为低通、高通、带通和带阻四种基本类型；按实现方式可分为无源滤波器和有源滤波器两大类。
+
+\noindent 3. 滤波器的幅频特性测量方法
+
+
+（1）点频法
+
+点频法是通过改变输入信号的频率，在多个离散频率点上分别测量输出与输入信号的幅值比，从而获得幅频特性曲线的方法。具体步骤为：
+\begin{enumerate}
+    \item 选择若干个频率测试点，覆盖通带、过渡带和阻带范围
+    \item 在每个频率点上，用信号发生器产生恒定幅值的正弦信号作为输入
+    \item 用示波器或电压表分别测量输入和输出信号的幅值
+    \item 计算增益$A_v = \frac{U_{out}}{U_{in}}$或分贝值$A_v(dB) = 20\lg\frac{U_{out}}{U_{in}}$
+    \item 将各频率点的增益值绘制成曲线，得到幅频特性
+\end{enumerate}
+
+点频法的优点是设备简单、测量准确；缺点是测量效率较低，且可能遗漏两个测试点之间的特性细节。
+
+（2）扫频法
+
+扫频法使用扫频信号发生器产生频率连续变化的等幅正弦信号作为输入，通过扫频仪或示波器实时显示输出幅值随频率的连续变化，从而快速获得完整的幅频特性曲线。具体步骤为：
+\begin{enumerate}
+    \item 将扫频信号发生器的输出连接到滤波器输入端，设置扫频范围和扫频速度
+    \item 将滤波器的输出和输入信号同时送入扫频仪或双通道示波器
+    \item 在显示屏上直接观察幅频特性曲线，读取截止频率、通带增益等关键参数
+\end{enumerate}
+
+扫频法的优点是测量效率高、能观察到连续的频率特性；缺点是需要专用设备，且在某些频率点的精度可能不如点频法。
+
+
+\subsection{实验步骤}
+\noindent 1. 任务一：低通滤波器的幅频特性测量
+
+（1）逐点测量法。
+i. 模块关电，连接模块S2中模拟信号输出端P2与模块（S3）中P1（低通无源），保持输入信号幅度为4V不变。
+
+ii. 模块开电，逐渐改变输入信号频率，并用示波器观测TP2处信号波形的峰峰值。
+    
+iii. 将数据填入表4-1（a）中。
+    
+iv. 连接模块(S2)中模拟信号输出端P2与模块（S3）中P5（低通有源）。
+
+v. 逐渐改变输入信号频率，并用示波器观测TP6处信号波形的峰峰值。将数据填入表4-1（b）中。
+
+（2）扫频法测量。
+
+i. 扫频法测量原理：利用S2模块产生扫频信号，当它经过滤波器后，对比分析输入和输出的信号频率，就可以知道滤波器的特性。将扫频范围设置为100Hz～25KHz，把示波器CH1连接到信号源上输出P2处（示波器调为直流测试档），此时点P2输出扫频信号。
+
+ii. 模块关电，分别把S2模块中P2输出的扫频信号输入到模块S3低通滤波器的输入端P1和P5。
+
+iii. 示波器CH2分别连接到TP2和TP6，模块开电，拍照记录无源低通、有源低通的输入输出信号。
+
+\noindent 2. 任务二：高通滤波器的幅频特性测量
+
+同上分别使用逐点法和扫频法测量幅频特性，将模块S3中低通滤波器换成高通滤波器，分别测量无源高通和有源高通滤波器的幅频特性。
+
+\noindent 3. 任务三：带通滤波器的幅频特性测量
+
+同上分别使用逐点法和扫频法测量幅频特性，将模块S3中高通滤波器换成带通滤波器，分别测量无源带通和有源带通滤波器的幅频特性。
+
+\noindent 4. 任务四：带阻滤波器的幅频特性测量
+
+同上分别使用逐点法和扫频法测量幅频特性，将模块S3中带通滤波器换成带阻滤波器，分别测量无源带阻和有源带阻滤波器的幅频特性。
+
+
+\subsection{实验结果及结论}
+
+\noindent 1. 任务一：低通滤波器的幅频特性测量
+
+（1）逐点测量法测量结果
+
+\begin{table}[H]
+\centering
+\caption{低通无源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4        & 4    & 4    & 4    & 4    & 4      & 4    & 4    & 4    & 4    \\
+f(Hz) & 1k       & 5k   & 8k   & 10k  & 15k  & 19.92k & 23k  & 30k  & 50k  & 100k \\
+Vo(V) & 4.00     & 3.92 & 3.76 & 3.60 & 3.20 & 2.82   & 2.52 & 2.20 & 1.64 & 0.72 \\
+截止频率  & 19.92kHz &      &      &      &      &        &      &      &      &      
+\end{tblr}
+\end{table}
+
+\begin{table}
+\centering
+\caption{低通有源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4        & 4    & 4    & 4    & 4    & 4      & 4    & 4    & 4    & 4    \\
+f(Hz) & 1k       & 5k   & 8k   & 10k  & 15k  & 17.81k & 20k  & 30k  & 40k  & 70k  \\
+Vo(V) & 4.08     & 4.08 & 4.08 & 3.92 & 3.20 & 2.82   & 2.48 & 1.36 & 0.88 & 0.40 \\
+截止频率  & 17.81kHz &      &      &      &      &        &      &      &      &      
+\end{tblr}
+\end{table}
+
+绘制幅频特性曲线如图\ref{fig:lowpass_bode}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_1.png}
+    \caption{低通滤波器幅频特性曲线}
+    \label{fig:lowpass_bode}
+\end{figure}
+
+（2）扫频法测量结果
+\begin{figure}[H]
+    \centering
+    \subfigure[无源低通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/067968cbdf7b73324f022c5014f679f7.jpg}\label{fig:lowpass_passive_sweep}}
+    \hfill
+    \subfigure[有源低通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/73222e63c42e651557975b3f061392cb.jpg}\label{fig:lowpass_active_sweep}}
+    \caption{低通滤波器扫频法测量结果}
+    \label{fig:lowpass_sweep}
+\end{figure}
+
+\noindent 2. 任务二：高通滤波器的幅频特性测量
+（1）逐点测量法测量结果
+
+% \usepackage{tabularray}
+\begin{table}[H]
+\centering
+\caption{高通无源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4        & 4    & 4    & 4    & 4      & 4    & 4    & 4    & 4    & 4    \\
+f(Hz) & 5k       & 8k   & 10k  & 14k  & 16.29k & 18k  & 25k  & 35k  & 65k  & 75k  \\
+Vo(V) & 0.88     & 1.74 & 2.06 & 2.60 & 2.82   & 2.96 & 3.28 & 3.56 & 3.80 & 3.92 \\
+截止频率  & 16.29kHz &      &      &      &        &      &      &      &      &      
+\end{tblr}
+\end{table}
+
+% \usepackage{tabularray}
+\begin{table}[H]
+\centering
+\caption{高通有源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4        & 4    & 4    & 4    & 4    & 4      & 4    & 4    & 4    & 4    \\
+f(Hz) & 5k       & 8k   & 10k  & 12k  & 14k  & 15.69k & 25k  & 35k  & 55k  & 65k  \\
+Vo(V) & 0.90     & 1.65 & 1.98 & 2.30 & 2.60 & 2.82   & 3.32 & 3.60 & 3.76 & 3.84 \\
+截止频率  & 15.69kHz &      &      &      &      &        &      &      &      &      
+\end{tblr}
+\end{table}
+
+
+绘制幅频特性曲线如图\ref{fig:highpass_bode}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_2.png}
+    \caption{高通滤波器幅频特性曲线}
+    \label{fig:highpass_bode}
+\end{figure}
+
+（2）扫频法测量结果
+\begin{figure}[H]
+    \centering
+    \subfigure[无源高通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/6cc67f8b139922a43e469e4d90666fa6.jpg}\label{fig:highpass_passive_sweep}}
+    \hfill
+    \subfigure[有源高通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/5612be7e20957f263e5baa60c1f3346f.jpg}\label{fig:highpass_active_sweep}}
+    \caption{高通滤波器扫频法测量结果}
+    \label{fig:highpass_sweep}
+\end{figure}
+
+
+\noindent 3. 任务三：带通滤波器的幅频特性测量
+
+（1）逐点测量法测量结果
+
+% \usepackage{tabularray}
+\begin{table}[H]
+\centering
+\caption{带通无源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4                                                       & 4    & 4    & 4     & 4    & 4    & 4    & 4     & 4    & 4    \\
+f(Hz) & 0.2k                                                    & 0.5k & 1.5k & 1.94k & 5k   & 10k  & 14k  & 15.5k & 50k  & 30k  \\
+Vo(V) & 0.52                                                    & 1.16 & 2.48 & 2.82  & 3.32 & 3.10 & 2.88 & 2.82  & 1.36 & 2.00 \\
+截止频率  & \(f_L=1.94\ \text{kHz}\) \quad \(f_H=15.5\ \text{kHz}\) &      &      &       &      &      &      &       &      &      
+\end{tblr}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{带通有源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+输入电压\(V_i\)（V） & 4                                                           & 4    & 4    & 4     & 4    & 4    & 4     & 4    & 4    & 4    \\
+频率f（Hz）        & 0.5k                                                        & 1.5k & 2k   & 3.55k & 10k  & 15k  & 16.5k & 30k  & 50k  & 75k  \\
+输出电压\(V_o\)（V） & 0.60                                                        & 1.62 & 2.02 & 2.82  & 3.24 & 2.88 & 2.82  & 2.00 & 1.32 & 0.96 \\
+截止频率           & \(f_L=3.55\ \text{kHz}\) \quad \(f_H=16.5\ \text{kHz}\) &      &      &       &      &      &       &      &      &      
+\end{tblr}
+\end{table}
+
+绘制幅频特性曲线如图\ref{fig:bandpass_bode}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_4/Figure_3.png}
+    \caption{带通滤波器幅频特性曲线}
+    \label{fig:bandpass_bode}
+\end{figure}
+
+
+（2）扫频法测量结果
+\begin{figure}[H]
+    \centering
+    \subfigure[无源带通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/cb8917b992fd6d7acd5ab78db25ea808.jpg}\label{fig:bandpass_passive_sweep}}
+    \hfill
+    \subfigure[有源带通滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/495f952ccf6077cabe960d23e09226ce.jpg}\label{fig:bandpass_active_sweep}}
+    \caption{带通滤波器扫频法测量结果}
+    \label{fig:bandpass_sweep}
+\end{figure}
+
+\noindent 4. 任务四：带阻滤波器的幅频特性测量
+
+（1）逐点测量法测量结果
+
+\begin{table}[H]
+\centering
+\caption{带阻无源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{3}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+f(Hz) & 1k                                                      & 2k   & 3k   & 4.04k & 15k  & 20k  & 50k  & 76.4k & 100k & 200k \\
+Vo(V) & 3.92                                                    & 3.60 & 3.20 & 2.82  & 0.21 & 0.39 & 2.16 & 2.82  & 3.28 & 3.52 \\
+截止频率  & \(f_L=4.04\ \text{kHz}\) \quad \(f_H=7.64\ \text{kHz}\) &      &      &       &      &      &      &       &      &      
+\end{tblr}
+\end{table}
+
+% \usepackage{tabularray}
+\begin{table}[H]
+\centering
+\caption{带阻无源滤波器逐点测量法}
+\begin{tblr}{
+  cells = {c},
+  cell{4}{2} = {c=10}{},
+  hlines,
+  vlines,
+}
+Vi(V) & 4                                 & 4    & 4    & 4    & 4    & 4    & 4    & 4     & 4    & 4    \\
+f(Hz) & 0.5k                              & 3k   & 6k   & 6.5k & 10k  & 25k  & 30k  & 37.9k & 60k  & 70k  \\
+Vo(V) & 4.00                              & 3.68 & 2.96 & 2.82 & 1.84 & 1.76 & 2.42 & 2.82  & 3.28 & 3.44 \\
+截止频率  & \(f_L=6.5\ \text{kHz}\) \quad  \(f_H=37.9\ \text{kHz}\)   &      &      &      &      &      &      &       &      &      
+\end{tblr}
+\end{table}
+
+绘制幅频特性曲线如图\ref{fig:bandstop_bode}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_4/Figure_4.png}
+    \caption{带阻滤波器幅频特性曲线}
+    \label{fig:bandstop_bode}
+\end{figure}
+
+（2）扫频法测量结果
+\begin{figure}[H]
+    \centering
+    \subfigure[无源带阻滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/21f2da21439ab423d2cfa5a8c0faff9c.jpg}\label{fig:bandstop_passive_sweep}}
+    \hfill
+    \subfigure[有源带阻滤波器扫频结果]{\includegraphics[width=0.4\textwidth]{pic_4/039169346b03282a916a1fe964c64bb2.jpg}\label{fig:bandstop_active_sweep}}
+    \caption{带阻滤波器扫频法测量结果}
+    \label{fig:bandstop_sweep}
+\end{figure}
+\subsection{实验程序及运行结果}
+
+\begin{figure}[H]
+    \centering
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_4/PixPin_2025-12-03_19-08-27.png}}
+    \hfill
+    \subfigure[]{\includegraphics[width=0.48\textwidth]{pic_4/PixPin_2025-12-03_19-08-41.png}}
+    \caption{任务要求}
+\end{figure}
+
+\noindent 1. 问题一
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_11.png}
+    \caption{问题一}
+    \label{fig:q1_answer}
+\end{figure}
+
+
+\noindent 2. 问题二
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_22.png}
+    \caption{问题二}
+    \label{fig:q2_answer}
+\end{figure}
+
+\noindent 3. 问题三
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_33.png}
+    \caption{问题三}
+    \label{fig:q3_answer}
+\end{figure}
+
+\noindent 4. 问题四
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_44.png}
+    \caption{问题四}
+    \label{fig:q4_answer}
+\end{figure}
+
+\noindent 5. 问题五
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/Figure_55.png}
+    \caption{问题五}
+    \label{fig:q5_answer}
+\end{figure}
+
+\noindent 6. 问题六
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_4/777fa3dc62f57428b2bb1f8fdd69aefc.jpg}
+    \caption{问题六}
+    \label{fig:q6_answer}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=MATLAB代码,label=lst:q2_code]
+%% 第一题
+clear all
+clc
+delta = 0.01;
+T = 2*pi;
+t = 0:delta:T;
+w = -T:delta:T;
+ans_f = f_T1(t);
+F = delta * ans_f * exp(-1j*t'*w);
+A = abs(F);
+subplot(131)
+plot(t,ans_f)
+title("函数图像")
+grid on
+subplot(132)
+plot(w,A)
+title("函数幅频曲线")
+
+grid on;
+subplot(133)
+plot(F)
+title("函数相频曲线")
+
+function a=f_T1(t)
+    a = 2 * sinc(2*(t-1));
+end
+
+%% 第二题
+clear all
+clc
+delta = 0.01;
+T = 10;
+t = 0:delta:T;
+w = -T:delta:T;
+
+
+% 频域函数
+F = -1j * 2 * w ./ (16 + w.^2);
+
+% 逆傅里叶变换（向量化）
+f = 1/(2*pi) * delta * F * exp(1j*w'*t);
+
+
+subplot(121)
+plot(w,abs(F))
+title("幅频曲线")
+grid on
+subplot(122)
+plot(t,real(f))
+title("时域信号图")
+grid on
+
+%% 第三题
+clear all
+clc
+delta = 0.01;
+T = 20;% 这里影响着还原后的波数，越大，还原越好
+t = -2:delta:2;
+w = -T:delta:T;
+ans_f = f_T3(t);
+F = delta * ans_f * exp(-1j*t'*w);
+A = abs(F);
+
+f_ = delta/(2*pi) * F * exp(1j * w' * t);
+
+figure
+subplot(131)
+plot(t,ans_f)
+title("原信号图像")
+grid on
+subplot(132)
+plot(w,A)
+title("频域图像")
+grid on;
+subplot(133)
+plot(t, real(f_))
+title("频域还原到时域的图像")
+grid on
+
+function a=f_T3(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < -1);
+    idx2 = (t >= -1) & (t < 1);
+    idx3 = (t >= 1);
+    
+    a(idx1) = t(idx1) + 2;
+    a(idx2) = 1;
+    a(idx3) = 2 - t(idx3);
+end
+%% 第四题
+clear all
+clc
+delta = 0.01;
+T = 16;% 这里影响着还原后的波数，越大，还原越好
+t = -T/2:delta:T/2;
+w = -T:delta:T;
+ans_f = f_T4(t);
+F = delta * ans_f * exp(-1j*t'*w);
+A = abs(F);
+
+t2=t./2;
+ans_f2 = f_T4(t2);
+F2 = delta * ans_f2 * exp(-1j*t2'*w);
+A2 = abs(F2);
+
+t3=t.*2;
+ans_f3 = f_T4(t3);
+F3 = delta * ans_f3 * exp(-1j*t3'*w);
+A3 = abs(F3);
+
+figure
+subplot(321)
+plot(t,ans_f)
+title("f(t)")
+grid on
+subplot(322)
+plot(w,A)
+title("对应频谱")
+grid on;
+
+subplot(323)
+plot(t2,ans_f2)
+title("f(t/2)")
+grid on
+subplot(324)
+plot(w./2,A2)
+title("对应频谱")
+grid on;
+
+subplot(325)
+plot(t3,ans_f3)
+title("f(t*2)")
+grid on
+subplot(326)
+plot(w.*2,A3)
+title("对应频谱")
+grid on;
+
+
+function a=f_T4(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < -0.5);
+    idx2 = (t >= -0.5) & (t < 0.5);
+    idx3 = (t >= 0.5);
+    
+    a(idx1) = 0;
+    a(idx2) = 1;
+    a(idx3) = 0;
+end
+
+%% 第五题
+clear all
+clc
+delta = 0.01;
+T = 4;
+t = 0:delta:T;
+w = -T:delta:T;
+
+
+% 频域函数
+F = 1j * 10 * w ./ (100 - w.^2);
+
+% 逆傅里叶变换（向量化）
+f = 1/(2*pi) * delta * F * exp(1j*w'*t);
+
+subplot(121)
+plot(w,abs(F))
+title("幅频特性")
+grid on
+subplot(122)
+plot(w,angle(F))
+title("相频特性")
+% plot(t,real(f))
+grid on
+
+%% 第六题
+
+% 频域分析得到频域的特征函数：H(jw)=5/(jw+5)
+% 输入的傅里叶变换：1/jw * (1-exp(-jw))
+clear
+clc
+delta = 0.01;
+T = 50;
+t = 0:delta:2;
+w_ = -T:delta:T;
+
+% 处理 w=0 的奇点
+w = w_;
+w(abs(w_) < 1e-10) = 1e-10; % 避免除零
+
+% 频域函数
+H = 5 ./ (5 + w.*1j);
+F = 1./(1j.*w) .* (1-exp(-1j.*w));
+
+% 逆傅里叶变换（向量化）
+h = 1/(2*pi) * delta * H * exp(1j*w'*t);
+f = 1/(2*pi) * delta * F * exp(1j*w'*t);
+
+Y = F.*H;
+y = 1/(2*pi) * delta * Y * exp(1j*w'*t);
+
+subplot(121)
+plot(w,abs(Y))
+title("频谱")
+grid on
+subplot(122)
+plot(t,real(y))
+title("频域分析结果")
+grid on
+
+% 时域分析得到微分方程：
+% py + 5y = 5f
+
+sys = tf(5, [1,5]);
+ff = heaviside(t) - heaviside(t-1);
+
+y3 = lsim(sys, ff, t);
+figure
+plot(t,y3);
+title("时域分析结果")
+grid on;
+\end{lstlisting}
+
+\subsection{第五节预习内容}
+
+\noindent 1. 信号采样定理及原信号恢复条件
+
+信号采样定理（奈奎斯特采样定理）是时域离散化和频域处理的核心理论，其核心结论为：对一个带宽有限的连续时间信号进行采样时，只有当采样频率高于信号最高频率的 2 倍，才能通过合适的滤波手段从抽样信号中无失真恢复原信号。
+
+具体来说，若连续时间信号 $x(t)$ 的最高频率分量为 $f_m$（即信号的带宽为 $f_m$），其角频率对应 $\omega_m=2\pi f_m$，则采样频率 $f_s$ 需满足 \textbf{$f_s>2f_m$（角频率形式为 $\omega_s>2\omega_m$），其中 $2f_m$ 被称为奈奎斯特频率}，$f_s$ 的下限（$f_s=2f_m$）为奈奎斯特采样率。
+
+从抽样信号中恢复原信号需要同时满足以下两个核心条件：
+\begin{enumerate}
+    \item \textbf{采样频率满足奈奎斯特条件：}即 $f_s>2f_m$，这是无失真恢复的前提。若 $f_s<2f_m$ 会发生频谱混叠，此时无法区分信号的高频分量与混叠进来的低频镜像分量，恢复信号会产生失真。
+    \item \textbf{采用理想低通滤波器进行重构：}抽样信号的频谱是原信号频谱以采样频率 $f_s$ 为周期的延拓，需用一个截止频率 $f_c$ 满足 $f_m<f_c<f_s-f_m$ 的理想低通滤波器，滤除延拓产生的镜像频谱，只保留原信号的基波频谱分量，从而还原出原始连续信号。实际工程中会采用性能接近理想低通的滤波器（如升余弦滤波器）来近似实现。
+\end{enumerate}
+
+
+
+\noindent 2. 离散信号频谱的特点
+
+
+离散信号的频谱（通常指离散时间傅里叶变换 DTFT，或离散傅里叶变换 DFT 对应的频谱）与连续信号频谱相比，具有以下显著特点：
+
+\begin{enumerate}
+    \item \textbf{周期性：}这是离散信号频谱最核心的特点。离散信号$x[n]$的 DTFT $X(e^{j\omega})$是以$2\pi$为周期的周期函数（$\omega$为数字角频率），即$X(e^{j(\omega+2k\pi)})=X(e^{j\omega})$（$k$为整数）。这是因为离散信号的采样过程导致其频谱发生周期延拓，数字角频率$\omega$的有效分析区间通常取$[-\pi,\pi]$或$[0,2\pi]$。
+    
+    \item \textbf{共轭对称性：}若离散信号$x[n]$为实序列，则其频谱满足共轭对称性，即$X(e^{j\omega})=X^*(e^{-j\omega})$。反映在幅值和相位上，幅值频谱$|X(e^{j\omega})|$是关于$\omega=0$的偶函数，相位频谱$\angle X(e^{j\omega})$是关于$\omega=0$的奇函数，可利用这一特性减少频谱计算的工作量。
+    
+    \item \textbf{频谱与模拟频率的映射关系：}数字角频率$\omega$与模拟角频率$\Omega$满足$\omega=\Omega T_s$（$T_s$为采样周期），因此离散信号频谱是模拟信号频谱在$\omega$域的“压缩”或“拉伸”，当采样频率$f_s$变化时，$\omega$与$\Omega$的映射比例会改变，若$f_s$过小会引发频谱混叠，导致离散频谱失真。
+    
+    \item \textbf{DFT 频谱的离散性：}若对离散信号进行有限长截断并做 DFT 分析，得到的频谱是离散的（对应离散的频率点$k=0,1,\ldots,N-1$，$N$为 DFT 点数），其频率分辨率为$\Delta f=f_s/N$，且 DFT 频谱是 DTFT 周期频谱的离散采样，存在频谱泄漏和栅栏效应等非理想特性。
+\end{enumerate}
+

@@ -1,0 +1,146 @@
+\section{实验八 \quad 大作业：音频信号采集与处理}
+
+% 要求：原信号文件为original_voice.wav与count_1_to_9.wav,要求1. 增加一个频率为1800Hz的正弦波sin(2* pi* f）作为噪声信号，原音频信号叠加该噪声信号后作为新的信号，设计一个系统，该信号通过系统后可以将噪声抑制，利用audiowrite()输出抑制后的音频文件（.wav).
+% 2．对采集的语音信号进行变调不变速处理，如原始采集为男声，将男声变为女声，如原始采集为女声，则将女声变为男声，利用audiowrite()输出变调后的音频文件（.wav)。画出原始音频信号和变调后信号的幅度谱进行对比。
+%3. 对采集的语音信号进行变速不变调处理，并利用audiowrite()输出变速后的音频文件（.wav)。
+%① 语速变快
+%② 语速变慢
+%另外采集一段声音由1数到9，利用MATLAB对声音进行倒放处理后调用audiowrite()输出新WAV文件
+
+\subsection{设计思路}
+
+本实验主要涉及数字信号处理中的滤波器设计与语音信号的各种特技处理。针对实验要求的四个任务，具体的设计思路与原理如下：
+
+\noindent 1. 噪声抑制（陷波器设计）
+
+实验首先在原始语音信号中叠加了一个频率为 $f_{noise} = 1800\text{Hz}$ 的单频正弦波噪声。为了滤除该特定频率的干扰而不影响语音信号的其他频率成分（语音信号通常覆盖较宽的频带），最合适的选择是设计一个陷波器，即带阻滤波器的一种特例。
+
+陷波器的设计原理是在 $z$ 平面的单位圆上，于干扰频率对应的角度位置 $\omega_0 = \pm 2\pi f_{noise}/f_s$ 处放置一对零点，使得该频率处的系统频率响应幅度为零。同时，为了保证通带的平坦性和滤波器的稳定性，需要在零点附近（原点与零点的连线上，且靠近单位圆内部）放置一对极点。在 MATLAB 中，利用 \texttt{iirnotch} 函数可以设计出这样的 IIR 滤波器。通过调整带宽因子（bandwidth factor），可以控制陷波的宽度，使其尽可能只衰减 1800Hz 附近的信号，保留语音的主要成分。
+
+\noindent 2. 变调不变速原理
+
+变调不变速是指改变声音的音高（基频），但保持声音播放的时长不变。传统的变调方法往往存在局限性，例如简单地通过改变采样率来改变音高会导致声音的时长随之改变，无法满足“不变速”的要求。
+
+本实验利用 MATLAB Audio Toolbox 中的 \texttt{shiftPitch} 函数实现该功能，其背后的核心算法通常基于相位声码器（Phase Vocoder）或时域基音同步叠加（TD-PSOLA）技术。具体实现上，频域方法（相位声码器）通过将信号进行短时傅里叶变换（STFT），在频域内对频谱进行搬移或缩放，利用逆短时傅里叶变换（ISTFT）重建信号，并通过相位修正保证帧与帧之间的连续性。另一种思路则是结合重采样与时间伸缩，先对信号进行重采样以改变音高，再对信号进行“变速不变调”处理以恢复原始时长。
+
+原始音频信号和变调后信号的幅度谱对比如图\ref{fig:pitch_shift_spectrum} 所示，可以明显观察到基频的变化。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pic_8/变调幅度谱对比.png}
+    \caption{变调前后音频信号的幅度谱对比}
+    \label{fig:pitch_shift_spectrum}
+\end{figure}
+
+\noindent 3. 变速不变调原理
+
+变速不变调是指改变声音播放的速度（时长），但保持声音的音高（基频）不变。本实验利用 \texttt{stretchAudio} 函数实现，其核心思想是在时域或频域对信号的时间轴进行拉伸或压缩。
+
+常用的实现方法是基于 OLA（Overlap-Add）类算法，即将语音信号分帧处理。若要减慢语速（拉伸），则将相邻的帧在合成时以比分析时更大的步长（Hop Size）进行叠加，或者重复部分帧；若要加快语速（压缩），则减小合成时的步长或丢弃部分帧。为了避免拼接处的相位不连续导致的“咔哒”声，通常需要使用 WSOLA（Waveform Similarity Overlap-Add）算法寻找波形相似点进行拼接，或使用相位声码器在频域调整相位。
+
+\noindent 4. 音频倒放
+
+音频倒放，即实现离散时间信号的时域翻转：
+$$ y[n] = x[N-1-n], \quad 0 \le n \le N-1 $$
+其中 $N$ 为信号的总采样点数。在 MATLAB 中，利用 \texttt{flipud} 或 \texttt{flip} 函数将存储音频数据的向量索引倒置，即可实现音频的倒放效果。
+
+\subsection{具体实现过程}
+
+本实验利用 MATLAB 软件编写脚本 \texttt{voice\_signal\_processing.m} 完成各项任务。
+
+\subsubsection{实现步骤}
+实验的具体操作流程如下：
+\begin{enumerate}
+    \item \textbf{噪声抑制：} 首先读取原始语音信号，若为双声道则转换为单声道。构建一个频率为 1800Hz 的正弦干扰信号并叠加到原语音上。根据干扰频率设计一个 IIR 陷波器，将含噪信号通过该滤波器以滤除干扰，最后输出去噪后的音频。
+    \item \textbf{变调不变速：} 设定变调参数（如升高 4 个半音），对原始语音进行变调处理。为了验证效果，分别计算处理前后信号的频谱并绘制幅度谱进行对比，观察基频的移动情况。
+    \item \textbf{变速不变调：} 分别设定两种时间伸缩比例。一种比例小于 1（如 0.7）以实现语速加快，另一种比例大于 1（如 1.5）以实现语速减慢，分别输出处理后的音频文件。
+    \item \textbf{音频倒放：} 读取一段计数音频（或原音频），将其时间序列进行反向翻转，从而实现倒放效果，并保存结果。
+\end{enumerate}
+
+\subsubsection{使用函数}
+本实验涉及的主要 MATLAB 函数及其功能如下：
+\begin{enumerate}
+    \item \texttt{audioread(filename)} / \texttt{audiowrite(filename, y, fs)}：用于读取和保存 .wav 格式的音频文件。
+    \item \texttt{iirnotch(w0, bw)}：设计二阶 IIR 陷波器。参数 \texttt{w0} 为归一化陷波频率，\texttt{bw} 为 3dB 带宽因子。
+    \item \texttt{filter(b, a, x)}：利用设计好的滤波器系数（分子 \texttt{b}，分母 \texttt{a}）对信号 \texttt{x} 进行一维数字滤波。
+    \item \texttt{shiftPitch(x, semitones)}：对音频信号 \texttt{x} 进行变调处理，\texttt{semitones} 指定移动的半音数（正数为升调，负数为降调）。
+    \item \texttt{stretchAudio(x, ratio)}：对音频信号 \texttt{x} 进行变速处理，\texttt{ratio} 为时间伸缩比例（$>1$ 为快放，$<1$ 为慢放）。
+    \item \texttt{flipud(x)}：将列向量 \texttt{x} 上下翻转，用于实现音频信号的倒放。
+    \item \texttt{fft(x)} / \texttt{abs(x)}：计算信号的快速傅里叶变换并求取幅度，用于频谱分析。
+\end{enumerate}
+
+\subsection{可执行代码}
+
+\begin{lstlisting}[language=Matlab, caption={音频信号采集与处理实验代码 \texttt{voice\_signal\_processing.m}}]
+clc; clear; close all;
+
+filename = 'original_voice.wav'; 
+[x, fs] = audioread(filename);
+
+if size(x, 2) > 1
+    x = mean(x, 2);
+end
+
+%% 1. 加噪与抑制
+f_noise = 1800;
+t = (0:length(x)-1)'/fs;
+noise_amp = 0.1; 
+noise = noise_amp * sin(2*pi*f_noise*t);
+x_noisy = x + noise;
+
+audiowrite('signal_noisy.wav', x_noisy, fs);
+
+wo = f_noise / (fs/2);  
+bw = wo / 35;
+[b, a] = iirnotch(wo, bw);
+
+x_denoised = filter(b, a, x_noisy);
+audiowrite('signal_denoised.wav', x_denoised, fs);
+
+%% 2. 变调不变速
+semitones = 4; 
+x_pitch_shifted = shiftPitch(x, semitones);
+audiowrite('signal_pitch_shifted.wav', x_pitch_shifted, fs);
+
+N = length(x);
+f_axis = (0:N-1)*(fs/N);
+
+X_mag = abs(fft(x));
+X_shifted_mag = abs(fft(x_pitch_shifted));
+N_half = floor(N/2);
+
+figure('Name', '变调幅度谱对比');
+subplot(2,1,1);
+plot(f_axis(1:N_half), X_mag(1:N_half), 'LineWidth', 1.5);
+xlim([0 3400]); grid on; % 聚焦语音频段
+title('原始信号幅度谱'); xlabel('频率 (Hz)'); ylabel('幅度');
+subplot(2,1,2);
+plot(f_axis(1:N_half), X_shifted_mag(1:N_half), 'LineWidth', 1.5);
+xlim([0 3400]); grid on;
+title(['变调后信号幅度谱 (半音变化: ' num2str(semitones) ')']); xlabel('频率 (Hz)'); ylabel('幅度');
+%% 3. 变速不变调
+
+ratio_fast = 1.5;
+x_fast = stretchAudio(x, ratio_fast);
+audiowrite('signal_fast.wav', x_fast, fs);
+
+
+ratio_slow = 0.6;
+x_slow = stretchAudio(x, ratio_slow);
+audiowrite('signal_slow.wav', x_slow, fs);
+
+%% 4. 倒放
+count_filename = 'count_1_to_9.wav';
+
+[x_count, ~] = audioread(count_filename);
+if size(x_count, 2) > 1
+        x_count = mean(x_count, 2);
+end
+
+x_reverse = flipud(x_count);
+audiowrite('signal_reverse.wav', x_reverse, fs);
+
+
+
+\end{lstlisting}
+

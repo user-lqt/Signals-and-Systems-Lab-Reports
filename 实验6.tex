@@ -1,0 +1,493 @@
+\section{实验六 \quad 信号卷积实验}
+
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 掌握连续时间信号卷积的计算方法。
+    \item 理解卷积在信号处理中的应用。
+    \item 熟悉使用MATLAB进行卷积计算和信号分析。
+    \item 通过实验验证卷积的性质。
+\end{enumerate}
+
+
+\subsection{实验器材}
+
+\begin{enumerate}
+    \item 双踪示波器\quad 1台
+    \item 信号源及频率计模块\quad 1块
+    \item 数字信号处理模块\quad 1块
+\end{enumerate}
+
+
+\subsection{实验原理}
+
+卷积是信号处理中的基本运算之一，描述了两个信号相互作用的结果。对于连续时间信号 $x(t)$ 和 $h(t)$，它们的卷积定义为：
+\[
+y(t) = (x * h)(t) = \int_{-\infty}^{\infty} x(\tau) h(t - \tau) \, d\tau
+\]
+
+\subsection{实验步骤}
+
+\noindent 1. 任务一：矩形脉冲信号的自卷积
+\begin{enumerate}
+    \item 连接信号源模块 S2 的输出 P2 至数字信号处理模块 S4 的输入 P9。
+    \item 设置激励信号：调节 S2 模块产生频率 500Hz、幅度 1V、占空比 50\% 的方波信号。
+    \item 设置功能模式：将 S4 模块的拨动开关 SW1 置于 “00000010”（自卷积模式），并按下复位键 S2。
+    \item 观测波形：示波器 CH1 接 S2 的 TP2（输入），CH2 接 S4 的 TP1（输出），观察占空比 50\% 时的自卷积波形。
+    \item 改变占空比：调节信号源占空比分别为 25\% 和 75\%，观察并记录自卷积输出波形的变化。
+    \item 改变幅度：调节信号源幅度至 2V（占空比 50\%），观察并记录自卷积输出波形的变化。
+\end{enumerate}
+
+\noindent 2. 任务二：矩形信号与矩形信号的互卷积
+
+
+\begin{enumerate}
+    \item 连接信号源模块 S2 的输出 P2 至数字信号处理模块 S4 的输入 P9。
+    \item 设置激励信号：调节 S2 模块产生频率 500Hz、幅度 1V、占空比 50\% 的方波信号。
+    \item 设置功能模式：将 S4 模块的拨动开关 SW1 置于 “00000011”（互卷积模式），拨码开关 S3 置于 “00000001”（内部产生方波），并按下复位键 S2。
+    \item 观测波形：示波器 CH1 接 S2 的 TP2（输入），CH2 接 S4 的 TP1（输出），观察两个 50\% 占空比方波的互卷积波形。
+    \item 改变占空比：调节信号源占空比分别为 25\% 和 75\%，观察并记录互卷积输出波形的变化。
+    \item 改变幅度：调节信号源幅度至 2V（占空比 50\%），观察并记录互卷积输出波形的变化。
+\end{enumerate}
+
+\noindent 3. 任务三：矩形信号与锯齿波信号的互卷积
+
+\begin{enumerate}
+    \item 连接信号源模块 S2 的输出 P2 至数字信号处理模块 S4 的输入 P9。
+    \item 设置激励信号：调节 S2 模块产生频率 500Hz、幅度 1V、占空比 50\% 的方波信号。
+    \item 设置功能模式：将 S4 模块的拨动开关 SW1 置于 “00000011”（互卷积模式），拨码开关 S3 置于 “00000000”（内部产生锯齿波），并按下复位键 S2。
+    \item 观测波形：示波器 CH1 接 S4 的 TP2（锯齿波输入），CH2 接 S4 的 TP1（输出），观察矩形波与锯齿波的互卷积波形。
+    \item 改变矩形波占空比：调节信号源占空比分别为 25\% 和 75\%，观察并记录互卷积输出波形的变化。
+    \item 改变锯齿波占空比：调节拨码开关 S3 改变锯齿波占空比（如 25\%），观察并记录互卷积输出波形的变化。
+\end{enumerate}
+
+
+\subsection{实验结果及结论}
+
+\noindent 1. 任务一：矩形脉冲信号的自卷积
+
+\begin{table}[H]
+\centering
+\caption{矩形脉冲信号自卷积结果}
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+信号            & TP2 波形 & TP1 波形 \\
+占空比 50\%        & 见图\ref{fig:conv_self_50}       & 见图\ref{fig:conv_self_50}       \\
+占空比 25\%        & 见图\ref{fig:conv_self_25}       & 见图\ref{fig:conv_self_25}       \\
+占空比 75\%        & 见图\ref{fig:conv_self_75}       & 见图\ref{fig:conv_self_75}       \\
+信号幅度 1V 变为 2V & 见图\ref{fig:conv_self_amp2}       & 见图\ref{fig:conv_self_amp2}       
+\end{tblr}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \subfigure[占空比50\%]{\includegraphics[width=0.23\textwidth]{pic_6/d4e6253e66bfc06850bcc673e4c44422.jpg}\label{fig:conv_self_50}}
+    \hfill
+    \subfigure[占空比25\%]{\includegraphics[width=0.23\textwidth]{pic_6/1999cad462f301369980f4f4653affe3.jpg}\label{fig:conv_self_25}}
+    \hfill
+    \subfigure[占空比75\%]{\includegraphics[width=0.23\textwidth]{pic_6/d5bdf21ccf575f82deca6029d89e7de1.jpg}\label{fig:conv_self_75}}
+    \hfill
+    \subfigure[幅度2V]{\includegraphics[width=0.23\textwidth]{pic_6/97045f806068043a3eb2c38fd7f6aedd.jpg}\label{fig:conv_self_amp2}}
+    \caption{矩形脉冲信号自卷积波形}
+    \label{fig:conv_self_all}
+\end{figure}
+
+
+
+
+\noindent 2. 任务二：矩形信号与矩形信号的互卷积
+
+
+\begin{table}[H]
+\centering
+\caption{矩形信号与矩形信号互卷积结果}
+\begin{tblr}{
+    cells = {c},
+    hlines,
+    vlines,
+}
+信号            & TP2 波形 & TP1 波形 \\
+占空比 50\%        & 见图\ref{fig:conv_cross_50}       & 见图\ref{fig:conv_cross_50}       \\
+占空比 25\%        & 见图\ref{fig:conv_cross_25}       & 见图\ref{fig:conv_cross_25}       \\
+占空比 75\%        & 见图\ref{fig:conv_cross_75}       & 见图\ref{fig:conv_cross_75}       \\
+信号幅度 1V 变为 2V & 见图\ref{fig:conv_cross_amp2}       & 见图\ref{fig:conv_cross_amp2}       
+\end{tblr}
+\end{table}
+
+\begin{figure}[H]
+        \centering
+        \subfigure[占空比50\%]{\includegraphics[width=0.23\textwidth]{pic_6/9f9939992b0b27d471552e3a92f25a40.jpg}\label{fig:conv_cross_50}}
+        \hfill
+        \subfigure[占空比25\%]{\includegraphics[width=0.23\textwidth]{pic_6/f989a79617e041fe35e138be8bae222c.jpg}\label{fig:conv_cross_25}}
+        \hfill
+        \subfigure[占空比75\%]{\includegraphics[width=0.23\textwidth]{pic_6/b4d90ee094e1d54c7aad6116a83ddeb3.jpg}\label{fig:conv_cross_75}}
+        \hfill
+        \subfigure[幅度2V]{\includegraphics[width=0.23\textwidth]{pic_6/763714bb9bfdd9a088091fcd3d030020.jpg}\label{fig:conv_cross_amp2}}
+        \caption{矩形信号与矩形信号互卷积波形}
+        \label{fig:conv_cross_all}
+\end{figure}
+
+
+\noindent 3. 任务三：矩形信号与锯齿波信号的互卷积
+
+
+\begin{table}[H]
+\centering
+\caption{矩形信号与锯齿波信号互卷积结果}
+\begin{tblr}{
+  cells = {c},
+  hlines,
+  vlines,
+}
+信号                  & TP2 波形（S4 模块） & TP1 波形 \\
+矩形波锯齿波占空比均 50       & 见图\ref{fig:conv_rect_saw_50_50}              & 见图\ref{fig:conv_rect_saw_50_50}       \\
+矩形波占空比 25、锯齿波占空比 50 & 见图\ref{fig:conv_rect_saw_25_50}              & 见图\ref{fig:conv_rect_saw_25_50}       \\
+矩形波占空比 75、锯齿波占空比 50 & 见图\ref{fig:conv_rect_saw_75_50}              & 见图\ref{fig:conv_rect_saw_75_50}       \\
+矩形波占空比 50、锯齿波占空比 25 & 见图\ref{fig:conv_rect_saw_50_25}              & 见图\ref{fig:conv_rect_saw_50_25}       
+\end{tblr}
+\end{table}
+
+
+\begin{figure}[H]
+    \centering
+    \subfigure[矩形50\%-锯齿50\%]{\includegraphics[width=0.23\textwidth]{pic_6/c5c231c499bd74bec3e6bc0ce044190b.jpg}\label{fig:conv_rect_saw_50_50}}
+    \hfill
+    \subfigure[矩形25\%-锯齿50\%]{\includegraphics[width=0.23\textwidth]{pic_6/d4e6253e66bfc06850bcc673e4c44422.jpg}\label{fig:conv_rect_saw_25_50}}
+    \hfill
+    \subfigure[矩形75\%-锯齿50\%]{\includegraphics[width=0.23\textwidth]{pic_6/d5bdf21ccf575f82deca6029d89e7de1.jpg}\label{fig:conv_rect_saw_75_50}}
+    \hfill
+    \subfigure[矩形50\%-锯齿25\%]{\includegraphics[width=0.23\textwidth]{pic_6/f989a79617e041fe35e138be8bae222c.jpg}\label{fig:conv_rect_saw_50_25}}
+    \caption{矩形信号与锯齿波信号互卷积波形}
+    \label{fig:conv_rect_saw_all}
+\end{figure}
+
+
+\subsection{实验程序及运行结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_6/PixPin_2025-12-19_20-31-54.png}
+    \caption{任务要求}
+\end{figure}
+
+
+\noindent 1. 问题一
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_6/Figure_4.png}
+    \caption{问题一}
+    \label{fig:q1_conv_answer}
+\end{figure}
+
+\noindent 2. 问题二
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_6/Figure_5.png}
+    \caption{问题二}
+    \label{fig:q2_conv_answer}
+\end{figure}
+
+\noindent 3. 问题三
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_6/Figure_6.png}
+    \caption{问题三}
+    \label{fig:q3_conv_answer}
+\end{figure}
+
+\noindent 4. 问题四
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{pic_6/Figure_7.png}
+    \caption{问题四}
+    \label{fig:q4_conv_answer}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=MATLAB代码,label=lst:conv_code]
+    %%
+clc
+clear
+
+delta = 0.01;
+t_start = -1;
+t = t_start:delta:1;
+
+f1 = heaviside(t+1)-heaviside(t-1);
+f2 = f1;
+
+y = delta * conv(f1,f2);
+
+n=length(y);
+t_y = (0:n-1)*delta + 2*t_start;
+
+
+plot(t_y,y);
+
+%% T1
+clc
+clear
+
+color1 = [0.85, 0.33, 0.10];  % 橙红色
+color2 = [0.93, 0.69, 0.13];  % 金黄色
+color3 = [0.47, 0.67, 0.19];  % 柔绿色
+
+delta = 0.01;
+t_start1 = 0;
+t_start2 = -3;
+t1 = t_start1:delta:2;
+t2 = t_start2:delta:0;
+
+f1 = heaviside(t1)-heaviside(t1-2);
+f2 = heaviside(t2+3)-heaviside(t2);
+
+g1 = delta * conv(f1,f1);
+n1 = length(g1);
+t_g1 = (0:n1-1)*delta + 2*t_start1;
+
+g2 = delta * conv(f2,f2);
+n2 = length(g2);
+t_g2 = (0:n2-1)*delta + 2*t_start2;
+
+g3 = delta * conv(f1,f2);
+n3 = length(g3);
+t_g3 = (0:n3-1)*delta + (t_start2+t_start1);
+
+
+figure;
+
+% 第一个子图
+subplot(3,1,1);
+plot(t_g1, g1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('g_1(t) = f_1(t) * f_1(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g1)-0.5, max(t_g1)+0.5]);
+ylim([min(g1), max(g1)+0.1]);
+
+% 第二个子图
+subplot(3,1,2);
+plot(t_g2, g2, 'color',color2, 'LineWidth', 0.8);
+grid on;
+title('g_2(t) = f_2(t) * f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g2)-0.5, max(t_g2)+0.5]);
+ylim([min(g2), max(g2)+0.1]);
+
+% 第三个子图
+subplot(3,1,3);
+plot(t_g3, g3, 'color',color3, 'LineWidth', 0.8);
+grid on;
+title('g_3(t) = f_1(t) * f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g3)-0.5, max(t_g3)+0.5]);
+ylim([min(g3), max(g3)+0.1]);
+
+% 调整子图间距
+sgtitle('卷积结果对比', 'FontSize', 14, 'FontWeight', 'bold');
+
+
+%% T2
+clc
+clear
+
+color1 = [0.85, 0.33, 0.10];  % 橙红色
+color2 = [0.93, 0.69, 0.13];  % 金黄色
+color3 = [0.47, 0.67, 0.19];  % 柔绿色
+
+delta = 0.01;
+t_start1 = 0;
+t_start2 = 0;
+t1 = t_start1:delta:2;
+t2 = t_start2:delta:3;
+
+f1 = heaviside(t1)-heaviside(t1-2);
+f2 = heaviside(t2)+heaviside(t2-1)-heaviside(t2-2)-heaviside(t2-3);
+
+g1 = delta * conv(f1,f2);
+n1 = length(g1);
+t_g1 = (0:n1-1)*delta + (t_start1+t_start2);
+
+
+
+figure;
+
+% 第一个子图
+subplot(3,1,1);
+plot(t1, f1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('f_1(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t1)-0.5, max(t1)+0.5]);
+ylim([0, max(f1)+0.1]);
+
+% 第二个子图
+subplot(3,1,2);
+plot(t2, f2, 'color',color2, 'LineWidth', 0.8);
+grid on;
+title('f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t2)-0.5, max(t2)+0.5]);
+ylim([0, max(f2)+0.1]);
+
+% 第一个子图
+subplot(3,1,3);
+plot(t_g1, g1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('g_1(t) = f_1(t) * f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g1)-0.5, max(t_g1)+0.5]);
+ylim([min(g1), max(g1)+0.1]);
+
+%% T3
+clc
+clear
+
+color1 = [0.85, 0.33, 0.10];  % 橙红色
+color2 = [0.93, 0.69, 0.13];  % 金黄色
+color3 = [0.47, 0.67, 0.19];  % 柔绿色
+
+delta = 0.01;
+t_start1 = -1;
+t_start2 = -3;
+t1 = t_start1:delta:1;
+t2 = t_start2:delta:1;
+
+f1 = heaviside(t1+1)-heaviside(t1-1);
+f2 = f_2(t2);
+
+
+g1 = delta * conv(f1,f2);
+n1 = length(g1);
+t_g1 = (0:n1-1)*delta + (t_start1+t_start2);
+
+figure;
+
+% 第一个子图
+subplot(3,1,1);
+plot(t1, f1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('f_1(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t1)-0.5, max(t1)+0.5]);
+ylim([0, max(f1)+0.1]);
+
+% 第二个子图
+subplot(3,1,2);
+plot(t2, f2, 'color',color2, 'LineWidth', 0.8);
+grid on;
+title('f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t2)-0.5, max(t2)+0.5]);
+ylim([0, max(f2)+0.1]);
+
+% 第一个子图
+subplot(3,1,3);
+plot(t_g1, g1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('g_1(t) = f_1(t) * f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g1)-0.5, max(t_g1)+0.5]);
+ylim([min(g1), max(g1)+0.1]);
+
+function a=f_2(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < -3);
+    idx2 = (t >= -3) & (t < -2);
+    idx3 = (t >= -2) & (t < 0);
+    idx4 = (t >= 0) & (t < 1);
+    idx5 = (t >= 1);
+    
+    a(idx1) = 0;
+    a(idx2) = t(idx2)+3;
+    a(idx3) = 1;
+    a(idx4) = 1-t(idx4);
+    a(idx5) = 0;
+end
+
+%% T4
+
+clc
+clear
+
+color1 = [0.85, 0.33, 0.10];  % 橙红色
+color2 = [0.93, 0.69, 0.13];  % 金黄色
+color3 = [0.47, 0.67, 0.19];  % 柔绿色
+
+delta = 0.01;
+t_start1 = 1;
+t_start2 = -2;
+t1 = t_start1:delta:3;
+t2 = t_start2:delta:30;
+
+f2 = heaviside(t2+2)-2*heaviside(t2-2);
+f1 = f_1(t1);
+
+
+g1 = delta * conv(f1,f2);
+n1 = length(g1);
+t_g1 = (0:n1-1)*delta + (t_start1+t_start2);
+
+figure;
+
+% 第一个子图
+subplot(3,1,1);
+plot(t1, f1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('f_1(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t1)-0.5, max(t1)+0.5]);
+ylim([0, max(f1)+0.1]);
+
+% 第二个子图
+subplot(3,1,2);
+plot(t2, f2, 'color',color2, 'LineWidth', 0.8);
+grid on;
+title('f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t2)-0.5, max(t2)+0.5]);
+ylim([-1.2, max(f2)+0.1]);
+
+% 第一个子图
+subplot(3,1,3);
+plot(t_g1, g1, "color",color1, 'LineWidth', 0.8);
+grid on;
+title('g_1(t) = f_1(t) * f_2(t)');
+xlabel('时间 t');
+ylabel('幅度');
+xlim([min(t_g1)-0.5, max(t_g1)+0.5]);
+ylim([min(g1)-0.1, max(g1)+0.1]);
+
+function a=f_1(t)
+    a = zeros(size(t));
+    
+    idx1 = (t < 1);
+    idx2 = (t >= 1) & (t < 3);
+    idx3 = (t >= 3);
+    
+    a(idx1) = 0;
+    a(idx2) = t(idx2)-1;
+    a(idx3) = 0;
+end
+
+\end{lstlisting}

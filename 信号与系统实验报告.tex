@@ -1,0 +1,157 @@
+\documentclass[12pt,a4paper]{article}
+
+% ========== 中文支持 ==========
+\usepackage[UTF8]{ctex}
+
+% ========== 页面设置 ==========
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{信号与系统实验报告}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+% ========== 数学公式 ==========
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+
+% ========== 图形表格 ==========
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{multicol}
+
+% ========== 代码支持 ==========
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{black!30},
+    tabsize=2,
+    breaklines=true,
+    breakatwhitespace=false,
+    escapeinside={(*@}{@*)},
+    aboveskip=3pt,
+    belowskip=3pt
+}
+
+% ========== 超链接 ==========
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+% ========== 标题格式 ==========
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\centering}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% ========== 其他宏包 ==========
+\usepackage{enumerate}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,parsep=0pt,topsep=5pt}
+\usepackage{caption}
+\usepackage{ulem}
+\usepackage{tabularray}
+
+% ========== 自定义命令 ==========
+\newcommand{\laplace}{\mathcal{L}}
+\newcommand{\fourier}{\mathcal{F}}
+\newcommand{\ztrans}{\mathcal{Z}}
+
+% ========== 图表按章节编号 ==========
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ========== 文档信息 ==========
+\title{\Huge《信号与系统实验》\\ 实验报告\vspace{9cm}}
+\author{
+\Large
+\begin{tblr}{
+  cells = {c},
+  hline{2-7} = {3}{0.03em},
+}
+学院 & ： & 微电子学院      \\
+学号 & ： & 2024XXXXX \\
+姓名 & ： & XXX        \\
+专业 & ： & 集成电路设计与集成系统  \\
+上课时间 & ：& 周X X - X 节  \\ 
+实验组号 & ： & XX         
+\end{tblr}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+
+% ========== 实验内容开始 ==========
+
+\input{实验1}
+
+\newpage
+
+\input{实验2}
+
+\newpage
+
+\input{实验3}
+
+\newpage
+
+\input{实验4}
+
+\newpage
+
+\input{实验5}
+
+\newpage
+
+\input{实验6}
+
+\newpage
+
+\input{实验7}
+
+\newpage
+
+\input{实验8}
+
+
+
+\end{document}
+% \subsection{实验目的}
+
+
+% \subsection{实验器材}
+
+
+% \subsection{实验原理}
+
+
+% \subsection{实验步骤}
+
+
+% \subsection{实验结果及结论}
+
+
+% \subsection{实验程序及运行结果}

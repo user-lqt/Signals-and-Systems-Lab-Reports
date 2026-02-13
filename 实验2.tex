@@ -1,0 +1,417 @@
+\section{实验二 \quad 阶跃响应与冲激响应}
+\subsection{实验目的}
+\begin{enumerate}
+    \item 掌握阶跃响应与冲激响应的基本概念及其波形与有关参数
+    \item 掌握有关信号时域分析的方法与步骤
+\end{enumerate}
+
+\subsection{实验器材}
+\begin{enumerate}
+    \item 信号源及频率计模块 \quad 1块
+    \item 一阶网络模块 \quad 1块
+    \item 数字万用表 \quad 1台
+    \item 双踪示波器 \quad 1台
+\end{enumerate}
+
+\subsection{实验原理}
+
+1. 阶跃响应与冲激响应
+
+以单位阶跃信号$u(t)$作为输入信号时，系统的输出响应称为系统的阶跃响应，记为$h(t)$；以单位冲激信号$\delta(t)$作为输入信号时，系统的输出响应称为系统的冲激响应，记为$g(t)$。阶跃响应和冲激响应是描述线性时不变系统动态特性的基本工具。
+
+2. RLC串联电路的阶跃响应与冲激响应状态
+
+RLC串联电路的阶跃响应与冲激响应状态可分为欠阻尼、临界阻尼和过阻尼三种情况。
+
+当$R > 2\sqrt{\frac{L}{C}}$时，系统处于过阻尼状态，阶跃响应和冲激响应均表现为无振荡的指数衰减形式。
+
+当$R = 2\sqrt{\frac{L}{C}}$时，系统处于临界阻尼状态，阶跃响应和冲激响应均表现为无振荡的指数衰减形式。
+
+当$R < 2\sqrt{\frac{L}{C}}$时，系统处于欠阻尼状态，阶跃响应和冲激响应均表现为振荡衰减形式。
+
+在本实验中，使用周期为$T = 20ms$的方波信号作为输入信号，通过调整电阻$R$的值，观察并分析RLC串联电路在不同阻尼状态下的阶跃响应及其特性参数。冲激信号是阶跃信号的导数，因此可以通过对阶跃响应进行微分来获得冲激响应。实验中使用方波经过微分器件产生近似的冲激信号。
+
+3. 时间常数$\tau$
+
+对于一阶系统的阶跃响应，时间常数 $\tau$ 是指响应从初始值上升到其最终稳态值的 63.2\% 所需的时间。其测量步骤如下：
+\begin{enumerate}
+    \item 在示波器上观察阶跃响应波形，并测量其稳态值 $V_{ss}$。
+    \item 计算目标电压值：$V_{\tau} = 0.632 \times V_{ss}$。
+    \item 在示波器上测量从阶跃信号开始（$t=0$）到响应电压达到 $V_{\tau}$ 所经过的时间，这个时间就是时间常数 $\tau$。
+\end{enumerate}
+
+
+\subsection{实验步骤}
+
+\noindent 任务1：阶跃响应实验波形观察与参数测量
+
+设激励信号为方波，频率为 $f=500\ \mathrm{Hz}$。实验步骤如下：
+\begin{enumerate}
+    \item 模块断电并按图连线。模块上电后，将激励信号源设为方波（由模块 S2 的 P2 端口输出）；调节频率旋钮 ROL1（对应 P12），使频率计示数为 $f=500\ \mathrm{Hz}$。
+    \item 将模块 S2 的方波输出端 P2 连接至模块 S5 的输入端。
+    \item 示波器 CH1 接于 TP14，调整 W1，使电路分别处于欠阻尼、临界阻尼和过阻尼三种状态，观察各状态下的输出波形；用万用表测量与波形对应的 P12 与 P13 两点之间的电阻值（测量时应先断开电源），并将实验数据填写到表中。
+    \item 测量并记录阶跃响应的时间常数 $\tau$ 等参量。
+    \item 为便于波形比较，可将示波器 CH2 接于 TP12（TP12 为输入信号测量点）。
+\end{enumerate}
+
+
+
+\noindent 任务2：冲激响应的波形观察
+
+冲激信号是由阶跃信号经过微分电路而得到。模块关电，连线。实验步骤如下：
+\begin{enumerate}
+    \item 将方波输入信号输入接于P10。（输入信号频率与幅度不变）。
+    \item 连接P11与P12。
+    \item 将示波器的CH1接于TP11，观察经微分后响应波形（等效为冲激激励信号）。
+    \item 将示波器的CH2接于TP14，调整W1，使电路分别工作于欠阻尼、临界和过阻尼三种状态。
+    \item 观察电路处于以上三种状态时激励信号与响应信号的波形，并填于表中。
+    \item 测量并记录阶跃响应的时间常数 $\tau$ 等参量。
+\end{enumerate}
+
+\subsection{实验结果及结论}
+
+单位阶跃响应：
+
+\begin{table}[H]
+\centering
+\caption{单位阶跃响应}
+\begin{tblr}{
+    width = \linewidth,
+    colspec = {Q[l,m,wd=0.2\linewidth] X[c,m] X[c,m] X[c,m]},
+    cell{2-4}{1} = {l},
+    vlines,
+    hlines,
+}
+                         & {欠阻尼状态\\$R < 2\sqrt{\frac{L}{C}}$} & {过阻尼状态\\$R > 2\sqrt{\frac{L}{C}}$} & {临界阻尼状态\\$R = 2\sqrt{\frac{L}{C}}$} \\
+参数测量     & R = 2.4$\Omega$                        & R = 463$\Omega$                        & R = 1109$\Omega$                        \\
+TP12激励波形 & 见图\ref{fig:step_underdamped}             & 见图\ref{fig:step_overdamped}             & 见图\ref{fig:step_critical}              \\
+TP14响应波形 & 见图\ref{fig:step_underdamped}             & 见图\ref{fig:step_overdamped}             & 见图\ref{fig:step_critical}              
+\end{tblr}
+\end{table}
+
+% 三种阻尼状态的波形图（作为子图统一放在表格之后）
+\begin{figure}[H]
+    \centering
+    \subfigure[欠阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/a53e3b9c2ede2214e2daf45ab7497405.jpg}\label{fig:step_underdamped}}
+    \hfill
+    \subfigure[过阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/d6d9efc5b52164d75f76cb32ceaa6150.jpg}\label{fig:step_overdamped}}
+    \hfill
+    \subfigure[临界阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/29553e060f29afa6c23f2dd55790dc81.jpg}\label{fig:step_critical}}
+    \caption{单位阶跃响应：三种阻尼状态的激励与响应波形}
+    \label{fig:step_states}
+\end{figure}
+
+测量结果：周期$T = 2ms$，脉宽$t_1 = 1ms$，幅度$A = 3.760V$，时间常数$\tau = 104 \mu s$。
+
+单位冲激响应：
+
+\begin{table}[H]
+\centering
+\caption{单位冲激响应}
+\begin{tblr}{
+    width = \linewidth,
+    colspec = {Q[l,m,wd=0.2\linewidth] X[c,m] X[c,m] X[c,m]},
+    cell{2-4}{1} = {l},
+    hlines,
+    vlines,
+}
+                         & {欠阻尼状态\\$R < 2\sqrt{\frac{L}{C}}$} & {过阻尼状态\\$R > 2\sqrt{\frac{L}{C}}$} & {临界阻尼状态\\$R = 2\sqrt{\frac{L}{C}}$} \\
+参数测量     & R = 2.4$\Omega$                        & R = 405$\Omega$                        & R = 1109$\Omega$                        \\
+TP12激励波形 & 见图\ref{fig:impulse_underdamped}      & 见图\ref{fig:impulse_overdamped}       & 见图\ref{fig:impulse_critical}          \\
+TP14响应波形 & 见图\ref{fig:impulse_underdamped}      & 见图\ref{fig:impulse_overdamped}       & 见图\ref{fig:impulse_critical}          
+\end{tblr}
+\end{table}
+
+% 三种阻尼状态的冲激响应波形图（作为子图统一放在表格之后）
+\begin{figure}[H]
+    \centering
+    \subfigure[欠阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/4bcd6ce2bdd4cc8e6ae36ea989dead4f.jpg}\label{fig:impulse_underdamped}}
+    \hfill
+    \subfigure[过阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/484c66063b2fff4d67a96c267019520a.jpg}\label{fig:impulse_overdamped}}
+    \hfill
+    \subfigure[临界阻尼]{\includegraphics[width=0.31\linewidth]{pic_2/3a8f42e47f26c7481d344686ffd8d5a9.jpg}\label{fig:impulse_critical}}
+    \caption{单位冲激响应：三种阻尼状态的激励与响应波形}
+    \label{fig:impulse_states}
+\end{figure}
+
+
+测量结果：周期$T = 2ms$，脉宽$t_1 = 1.1ms$，幅度$A = 0.780V$，时间常数$\tau = 140 \mu s$。
+\subsection{实验程序及运行结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{pic_2/PixPin_2025-11-26_21-46-40.png}
+    \caption{任务要求}
+\end{figure}
+
+1. 问题一波形绘制：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_2/Figure_1.png}
+    \caption{问题一波形绘制}
+    \label{fig:q1_waveform}
+\end{figure}
+
+2. 问题二波形绘制：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_2/Figure_2.png}
+    \caption{问题二波形绘制}
+    \label{fig:q2_waveform}
+\end{figure}
+
+3. 问题三波形绘制：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_2/Figure_3.png}
+    \caption{问题三波形绘制}
+    \label{fig:q3_waveform}
+\end{figure}
+
+使用的MATLAB代码如下：
+\begin{lstlisting}[language=Matlab,caption=问题一代码,label=lst:step_impulse]
+clear all;
+close all;
+clc;
+
+
+%% 1
+% 数字运算
+subplot(4,2,1);
+t = -1:0.01:8;
+f1 = (2 - exp(-2*t)) .* (t >= 0);
+plot(t, f1, 'b-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('(2 - e^{-2t})u(t) 数字运算');
+grid on;
+xlim([-1, 8]);
+
+% 符号运算
+subplot(4,2,2);
+syms t
+fs1 = (2 - exp(-2*t))*heaviside(t);
+fplot(fs1, [-1, 8], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('(2 - e^{-2t})u(t) 符号运算');
+grid on;
+xlim([-1, 8]);
+
+%% 2
+% 数字运算
+subplot(4,2,3);
+t = -1:0.01:8;
+f2 = cos(pi*t/2) .* ((t >= 0) - (t >= 4));
+plot(t, f2, 'b-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('cos(\pi t/2)[u(t)-u(t-4)] 数字运算');
+grid on;
+xlim([-1, 8]);
+
+% 符号运算
+subplot(4,2,4);
+syms t
+fs2 = cos(pi*t/2)*(heaviside(t) - heaviside(t-4));
+fplot(fs2, [-1, 8], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('cos(\pi t/2)[u(t)-u(t-4)] 符号运算');
+grid on;
+xlim([-1, 8]);
+
+%% 3
+% 数字运算
+subplot(4,2,5);
+t = -1:0.01:8;
+f3 = exp(-t).*cos(t) .* (t >= 0);
+plot(t, f3, 'b-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('e^{-t}cos(t)u(t) 数字运算');
+grid on;
+xlim([-1, 8]);
+
+% 符号运算
+subplot(4,2,6);
+syms t
+fs3 = exp(-t)*cos(t)*heaviside(t);
+fplot(fs3, [-1, 8], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('e^{-t}cos(t)u(t) 符号运算');
+grid on;
+xlim([-1, 8]);
+
+%% 4
+% 数字运算
+subplot(4,2,7);
+t0 = -4:0.01:8;
+f4 = (2/3)*t0.*(t0 >= -2);
+plot(t0, f4, 'b-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('(2/3)t u(t+2) 数字运算');
+grid on;
+xlim([-4, 8]);
+
+% 符号运算
+subplot(4,2,8);
+syms t
+fs4 = (2/3)*t*heaviside(t + 2);
+fplot(fs4, [-4, 8], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('(2/3)t u(t+2) 符号运算');
+grid on;
+xlim([-4, 8]);
+grid on;
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Matlab,caption=问题二代码,label=lst:q3_waveform]
+clear all;
+close all;
+clc;
+
+%% 原函数
+syms t
+subplot(3, 2, 1);
+f0 = 2*heaviside(t) - heaviside(t-1) - heaviside(t-2);
+fplot(f0, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t)');
+title('f(t)');
+grid on;
+ylim([-0.5, 2.5]);
+
+%% 1
+subplot(3, 2, 2);
+
+f1 = 2*heaviside(-t) - heaviside(-t-1) - heaviside(-t-2);
+fplot(f1, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(-t)');
+title('f(-t)');
+grid on;
+ylim([-0.5, 2.5]);
+
+%% 2
+subplot(3, 2, 3);
+
+f2 = 2*heaviside(t-2) - heaviside(t-2-1) - heaviside(t-2-2);
+fplot(f2, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(t-2)');
+title('f(t-2)');
+grid on;
+ylim([-0.5, 2.5]);
+
+%% 3(1)
+subplot(3, 2, 4);
+
+a1 = 0.5; 
+f31 = 2*heaviside(a1*t) - heaviside(a1*t-1) - heaviside(a1*t-2);
+fplot(f31, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(0.5t)');
+title('f(0.5t)');
+grid on;
+ylim([-0.5, 2.5]);
+
+%% 3(2)
+subplot(3, 2, 5);
+
+a2 = 2;
+f32 = 2*heaviside(a2*t) - heaviside(a2*t-1) - heaviside(a2*t-2);
+fplot(f32, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(2t)');
+title('f(2t)');
+grid on;
+ylim([-0.5, 2.5]);
+
+%% 4
+subplot(3, 2, 6);
+
+t4 = 0.5*t + 1;
+f4 = 2*heaviside(t4) - heaviside(t4-1) - heaviside(t4-2);
+fplot(f4, [-2.5, 4.5], 'r-', 'LineWidth', 1.5);
+xlabel('t'); ylabel('f(0.5t + 1)');
+title('f(0.5t + 1)');
+grid on;
+ylim([-0.5, 2.5]);
+\end{lstlisting}
+
+\begin{lstlisting}[language=Matlab,caption=问题三代码,label=lst:q3_waveform]
+clear all;
+close all;
+clc;
+
+t = -2*pi:0.01:2*pi;
+
+f = 2*exp(1j*(t + pi/4));
+
+f_real = real(f);        
+f_imag = imag(f);     
+f_abs = abs(f);        
+f_angle = angle(f);      
+
+%% 1. 实部
+subplot(2, 2, 1);
+plot(t, f_real, 'b-', 'LineWidth', 1.5);
+xlabel('t');
+ylabel('Re[f(t)]');
+title('实部');
+grid on;
+
+%% 2. 虚部
+subplot(2, 2, 2);
+plot(t, f_imag, 'b-', 'LineWidth', 1.5);
+xlabel('t');
+ylabel('Im[f(t)]');
+title('虚部');
+grid on;
+
+%% 3. 模
+subplot(2, 2, 3);
+plot(t, f_abs, 'b-', 'LineWidth', 1.5);
+xlabel('t');
+ylabel('|f(t)|');
+title('模');
+grid on;
+ylim([0, 3]);
+
+%% 4. 幅角
+subplot(2, 2, 4);
+plot(t, f_angle, 'b-', 'LineWidth', 1.5);
+xlabel('t');
+ylabel('\angle f(t)');
+title('幅角');
+grid on;
+yticks([-2*pi, -3*pi/2, -pi, -pi/2, 0, pi/2, pi, 3*pi/2, 2*pi]);
+yticklabels({'-2\pi', '-3\pi/2', '-\pi', '-\pi/2', '0', '\pi/2', '\pi', '3\pi/2', '2\pi'});
+
+\end{lstlisting}
+
+
+\subsection{第三节预习内容}
+
+\noindent 1. 问题一
+
+连续系统的基本单元主要包括以下几种电路结构：
+
+\begin{enumerate}
+    \item \textbf{加法器：}采用运算放大器构成，实现多个输入信号的相加运算，增益系数由电阻比值确定。
+    
+    \item \textbf{数乘器：}由运算放大器构成的比例放大器，实现信号的比例缩放，可进行放大或衰减。
+    
+    \item \textbf{积分器：}运算放大器反馈回路使用电容，输入端使用电阻，实现信号的时域积分运算，是求解微分方程的核心单元。
+    
+    \item \textbf{微分器：}运算放大器输入端使用电容，反馈回路使用电阻，实现信号的时域微分运算，对高频噪声敏感。
+    
+    \item \textbf{反相器：}增益为-1的反相放大器，实现信号的极性反转。
+\end{enumerate}
+
+通过将以上基本单元按一定方式连接，可以构成模拟计算机，用于求解线性常系数微分方程。求解电路通常由积分器、加法器和数乘器组合而成。
+
+\noindent 2. 问题二
+
+图中电路是低通滤波器。使用运算放大器设计低通滤波器如图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pic_2/PixPin_2025-11-15_13-47-52.png}
+    \caption{低通滤波器电路}
+    \label{fig:lowpass_filter}
+\end{figure}
